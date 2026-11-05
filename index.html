@@ -460,7 +460,7 @@ function drawSide(){
       h('li',null,h('a',{href:'#/glossary','aria-current':cur.view==='glossary'?'page':null},'Glossary')),
       h('li',null,h('a',{href:'#/resources','aria-current':cur.view==='resources'?'page':null},'Other useful resources'))),
     YEARS.map(y=>[h('h2',null,y.name),h('ul',null,y.items.map(([id,name])=>
-      TOPICS[id]? h('li',null,h('a',{href:`#/t/${id}/learn`,'aria-current':(cur.view==='topic'&&cur.tid===id)?'page':null},(()=>{const r=topicRag(TOPICS[id]);return [h('span',{class:'rag '+r.c,'aria-hidden':'true'}),h('span',{class:'sr'},r.word+': ')];})(),name))
+      TOPICS[id]? h('li',null,h('a',{href:`#/t/${id}/${lastTab(id)}`,'aria-current':(cur.view==='topic'&&cur.tid===id)?'page':null},(()=>{const r=topicRag(TOPICS[id]);return [h('span',{class:'rag '+r.c,'aria-hidden':'true'}),h('span',{class:'sr'},r.word+': ')];})(),name))
                : h('li',null,h('span',{class:'soon'},name,h('span',{class:'tag'},'Coming soon')))))]));
 }
 
@@ -493,14 +493,19 @@ function homeV(){
     h('p',null,'Everything for AQA A-level Psychology in one place. Pick a topic, then use the tabs: Learn, Evaluate, Practice and Key terms. Some topics also have Essay plans.'),
     overallEl(),
     YEARS.map(y=>[h('h2',null,y.name),h('div',{class:'grid'},y.items.map(([id,name])=>
-      TOPICS[id]? h('a',{class:'tcard ready',href:`#/t/${id}/learn`},h('b',null,(()=>{const r=topicRag(TOPICS[id]);return [h('span',{class:'rag '+r.c,'aria-hidden':'true'}),h('span',{class:'sr'},r.word+': ')];})(),name),h('span',{class:'muted'},`${TOPICS[id].units.length} ${TOPICS[id].fmt==='deck'?'lessons':'sections'}, ${TOPICS[id].quiz.length} quiz questions`))
+      TOPICS[id]? h('a',{class:'tcard ready',href:`#/t/${id}/${lastTab(id)}`},h('b',null,(()=>{const r=topicRag(TOPICS[id]);return [h('span',{class:'rag '+r.c,'aria-hidden':'true'}),h('span',{class:'sr'},r.word+': ')];})(),name),h('span',{class:'muted'},`${TOPICS[id].units.length} ${TOPICS[id].fmt==='deck'?'lessons':'sections'}, ${TOPICS[id].quiz.length} quiz questions`))
                : h('div',{class:'tcard'},h('b',null,name),h('span',{class:'muted'},'Coming soon'))))]),
     h('div',{class:'btns'},h('a',{class:'btn alt',href:'#/progress'},'See my progress')));
 }
 
 /* ================= topic shell ================= */
+function lastOf(tid){ const l=S.prefs.last; return (l&&l[tid])||{}; }
+function lastTab(tid){ return lastOf(tid).tab||'learn'; }
+function rememberUnit(tid,unit){ const o=lastOf(tid); if(o.unit===unit) return; S.prefs.last=S.prefs.last||{}; S.prefs.last[tid]=Object.assign({},o,{unit}); save(); }
+function rememberTab(tid,tab){ const o=lastOf(tid); if(o.tab===tab) return; S.prefs.last=S.prefs.last||{}; S.prefs.last[tid]=Object.assign({},o,{tab}); save(); }
 function topicV(){
   const t=TOPICS[cur.tid];
+  rememberTab(t.id,cur.tab);
   add(main,
     h('div',{class:'crumbs'},h('a',{href:'#/home'},'Home'),' / ',`Year ${t.year}`),
     h('h1',null,t.name),
@@ -510,7 +515,9 @@ function topicV(){
   if(unitTab){
     let list=t.units;
     if(cur.tab==='plans') list=t.units.filter(u=>u.plan);
-    U=list.find(u=>u.id===cur.sub)||list[0];
+    const rem=lastOf(t.id).unit;
+    U=list.find(u=>u.id===cur.sub)||list.find(u=>u.id===rem);
+    if(U) rememberUnit(t.id,U.id); else U=list[0];
     add(main,h('nav',{class:'pills','aria-label':t.fmt==='deck'?'Lessons':'Sections'},list.map(u=>h('a',{href:`#/t/${t.id}/${cur.tab}/${u.id}`,'aria-current':u.id===U.id?'page':null},ragEl(t,u),u.label))));
   }
   ({learn:learnV,evaluate:evalV,plans:plansV,terms:termsV,practice:practiceV})[cur.tab](t,U);
