@@ -13,6 +13,8 @@
 }
 :root[data-theme="pink"]{ --bg:#FDEEF3; --card:#FADCE7; --border:#D98BA8; --sub:#EBA3BE; }
 :root[data-theme="sage"]{ --bg:#EEF3E8; --card:#DDE8D2; --border:#8FA87C; --sub:#A7BE95; }
+:root[data-theme="burgundy"]{ --bg:#F8EDEF; --card:#F0D9DE; --border:#A8485F; --sub:#C4707F; --navy:#5E1229; }
+:root[data-theme="lilac"]{ --bg:#F4EFFA; --card:#E6DDF4; --border:#9C85C8; --sub:#B9A6DD; }
 :root[data-theme="blue"]{ --bg:#EAF2FA; --card:#D9E8F7; --border:#7FA3C9; --sub:#8FB8E0; }
 *{box-sizing:border-box}
 html{font-size:var(--fs)}
@@ -63,6 +65,7 @@ p{margin:.35em 0 .7em}
 .pills a[aria-current=page]{background:var(--navy);color:var(--cream-on-navy);border-color:var(--navy);font-weight:700}
 
 /* cards */
+.card>h3:first-child{margin-top:0}
 .card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:16px 20px;margin:0 0 14px}
 .card > :last-child{margin-bottom:0}
 .card.def{border-left:8px solid var(--navy)}
@@ -212,7 +215,7 @@ footer.foot{border-top:2px solid var(--border);padding:14px 18px;font-size:.82re
       <button id="fsUp" aria-label="Larger text">A+</button>
     </span>
     <label for="theme">Colour</label>
-    <select id="theme"><option value="cream">Cream</option><option value="blue">Pale blue</option><option value="pink">Pink</option><option value="sage">Sage green</option></select>
+    <select id="theme"><option value="cream">Cream</option><option value="blue">Pale blue</option><option value="pink">Pink</option><option value="sage">Sage green</option><option value="burgundy">Burgundy</option><option value="lilac">Light purple</option></select>
   </div>
 </header>
 <div class="subbar"></div>
@@ -380,7 +383,7 @@ function qhash(str){ let h=5381; for(let i=0;i<str.length;i++) h=((h<<5)+h+str.c
 DATA.topics.forEach(t=>t.quiz.forEach(q=>{ q.k='q'+qhash(q.q); }));
 const qk=(t,i)=>t.id+':'+t.quiz[i].k;
 const ALLTABS=[['learn','Learn'],['evaluate','Evaluate'],['plans','Essay plans'],['practice','Practice'],['terms','Key terms']];
-function tabsFor(t){ return ALLTABS.filter(([id])=> id!=='plans' || t.units.some(u=>u.plan)); }
+function tabsFor(t){ const l=ALLTABS.filter(([id])=> id!=='plans' || t.units.some(u=>u.plan)); if(typeof KO!=='undefined'&&KO[t.id]) l.splice(l.length-1,0,['organisers','Knowledge organisers']); return l; }
 function subsFor(t){
   const s=[['flash','Flashcards']];
   if(t.quiz.length) s.push(['quiz','Quick quiz']);
@@ -404,6 +407,49 @@ Object.values(TOPICS).forEach(t=>t.termList=buildTerms(t));
 
 /* search index */
 function blockText(b){ if(b.t==='p'||b.t==='callout'||b.t==='h') return plain(b.text); if(b.t==='list'||b.t==='olist') return plain(b.items.join(' ')); if(b.t==='stat') return b.value+' '+b.label; if(b.t==='table') return plain([b.head.join(' ')].concat(b.rows.map(r=>r.join(' '))).join(' ')); return ''; }
+/* ================= knowledge organisers (Social Influence) ================= */
+const KO={si:[
+{id:'k1',label:'1. Conformity',heading:'Knowledge organiser: Conformity',cards:[
+ {title:'Types of Conformity',blocks:[{t:'list',items:['**Compliance:** behaviour/attitudes are changed publicly but not privately.','**Internalisation:** a person changes their behaviour and beliefs both publicly and privately. This is when a true change occurs.']}]},
+ {title:'Explanations of Conformity',blocks:[{t:'list',items:['**Normative Social Influence:** Conforming to be accepted or belong to a group. The desire to be liked.','**Informative Social Influence:** Conforming to gain knowledge, or because they believe that someone else is ‘right’. The desire to be right.']}]},
+ {title:'Evaluating Explanations of Conformity',blocks:[{t:'list',items:['Asch’s (1951) found many participants went along with wrong answers to avoid disapproval from the rest of the group. This supports NSI.','Jenness (1932) found that when asked to estimate the number of beans in a jar, participants moved closer to a group estimate rather than an individual one. This supports ISI.','Individual differences need to be considered. Some people are ‘nAffiliators’ (someone who tends to please others/conforms due to NSI).','Positive implications: it is possible to use normative and informative influence in marketing and shaping behaviours.']}]},
+ {title:'Asch (1951)',blocks:[{t:'list',items:['123 male undergraduate students from Swarthmore College in the USA, believed they were taking part in a vision test.','One real (naïve) participant was placed in a room with six to eight confederates. The real participant was always seated second from last.','Each person had to say out loud which line (A, B or C) was most like the target line in length.','The correct answer was obvious, and confederates purposely got it wrong on 12 of the trials, called ‘critical trials’.','On average, the real participants conformed to the incorrect answers on 32% of the critical trials.','74% of the participants conformed on at least one critical trial.']}]},
+ {title:'Evaluation of Asch’s research',blocks:[{t:'list',items:['The research lacks population validity and results cannot be generalised accurately beyond this sample.','The research lacks ecological validity since the task was artificial and lacks the consequences that may exist in real situations.','The study is a ‘child of its time’ meaning it lacks temporal validity.','There are ethical issues with the research, such as deception about the aim and use of confederates. Additionally, the participants experienced distress, however, the aim of the study required some pressure.']}]}]},
+{id:'k2',label:'2. Variables affecting conformity',heading:'Knowledge organiser: Variables Affecting Conformity',cards:[
+ {title:'Asch (1951): aim',blocks:[{t:'p',text:'Asch (1951) aimed to examine how social pressure to conform from a unanimous majority affects conformity in an unambiguous situation.'}]},
+ {title:'Variables Affecting Conformity',blocks:[{t:'olist',items:['**Group size:** When there was 1 confederate, participants conformed on 3% of the critical trials. When group size increased to two confederates, participants conformed in 12.8% of the critical trials. It peaks at 3 confederates.','**Unanimity:** Conformity dropped to 5% when there was a dissenter among the confederates.','**Task Difficulty:** When the task was made harder, conformity increased.','**Mode of response:** When answers were given anonymously (written down) conformity decreased.']}]},
+ {title:'Evaluation',blocks:[{t:'list',items:['The research lacks population validity (cultural bias and gender bias) and uses a specialist group (students). Results cannot be generalised accurately beyond this sample.','The research lacks ecological validity since the task was artificial and lacks the consequences that may exist in real situations where conformity may occur.','The study is a ‘child of its time’ meaning it lacks temporal validity. Perrin and Spencer (1980) used maths and engineering students in a replication of Asch’s study and found significantly lower levels of conformity, suggesting Asch’s experiment lacks historical validity.','There are ethical issues with the research, such as deception about the aim and use of confederates. Additionally, the participants experienced distress, however, the aim of the study required some pressure.']}]},
+ {title:'What do the variables tell us?',blocks:[{t:'list',items:['People are more likely to conform when there are more people/is more pressure to do so, however, this becomes less effective with too many people.','When we feel anonymous and less likely to face rejection, we will resist conformity.','When tasks are harder, we are more likely to conform, but this could be due to ISI rather than NSI.']}]}]},
+{id:'k3',label:'3. Situational factors in obedience',heading:'Knowledge organiser: Situational Factors in Obedience',cards:[
+ {title:'Situational Factors Affecting Obedience',blocks:[{t:'p',text:'Situational explanations for obedience focus on external factors that affect the likelihood that someone will obey orders. E.g. proximity, location, uniform.'}]},
+ {title:'Milgram’s Original Study',blocks:[{t:'list',items:['**Aim:** To investigate whether ordinary people would obey an unjust order from an authority figure and inflict pain and injure an innocent person.','40, male American participants volunteered for a study on ‘memory and learning’ unaware that the study was on obedience.','They were introduced to a confederate (Mr Wallace) at Yale University and ‘assigned’ roles, with the real participant always the teacher, (administering the test and shocks for a wrong/absent answer) and Mr Wallace, always the learner (he will get questions wrong on purpose).','Verbal prods were given to encourage the participant to give the shocks which increased from 15v to 450v (they were not real).','**Results:** 100% reached 350v, and 65% reached 450v (maximum).']}]},
+ {title:'Situational Variables',blocks:[{t:'olist',items:['**Proximity:** When the teacher and learner were in the same room, the no. of people reaching 450 decreased to 40%. When instructions were given over the phone, they decreased further to 20%.','**Uniform:** When the experimenter changed the lab coat for normal clothes, the no. of people reaching 450v decreased to 20%.','**Location:** When the venue was changed from Yale (prestigious) to rundown offices (questionable authority) the no. of people reaching 450v decreased to 47.5%.','**Responsibility:** When someone administered the shocks for the participant, obedience increased (92.5%).']}]},
+ {title:'Evaluation',blocks:[{t:'list',items:['Bickman (1974) supports the role of uniform. When people were asked to pick up litter by a uniformed person, they were more obedient in contrast to when they wore civilian clothes.','Obedience may be culturally influenced, supporting the role of situational factors. Kilman and Mann (1974) replicated Milgram’s original study in Australia but found that only 16% of the participants reached 450v.','Milgram’s methodological approach to systematically changing one variable at a time in his experiments investigating the effect of variations on obedience can be praised for having high reliability. There was consistency (except the IV) in the variations.','Dispositional explanations of obedience contrast situational factors. Instead of focusing on external factors, dispositional explanations focus on the role of the individual and personality affecting obedience.']}]}]},
+{id:'k4',label:'4. Dispositional factors in obedience',heading:'Knowledge organiser: Dispositional Factors in Obedience',cards:[
+ {title:'Dispositional Factors Affecting Obedience',blocks:[{t:'list',items:['Traits of a person that make them obedient, such as personality.','The authoritarian personality has been associated with higher levels of obedience.','The authoritarian personality was first identified by Adorno et al. (1950) and refers to a person who has extreme respect for authority and is more likely to be obedient to those who hold power over them.']}]},
+ {title:'Research: Adorno et al (1950)',blocks:[{t:'p',text:'**Aim:** To investigate unconscious views towards other racial groups.'},{t:'p',text:'**Participants:** Over 2,000 middle-class, Caucasian Americans.'},{t:'p',text:'**Method:** Several questionnaires were created, including the F-scale, which measures fascist tendencies. E.g. ‘Obedience and respect for authority are the most important virtues children should learn’.'},{t:'p',text:'**Findings:** People who scored high on the F-scale self-reported identifying with ‘strong’ people and showed disrespect towards the ‘weak’. They showed excessive respect to those in higher power.'},{t:'p',text:'**Conclusion:** Individuals with an authoritarian personality were more obedient to authority figures and showed extreme submissiveness and respect. They believe that society requires strong leadership to enforce rigid, traditional values.'}]},
+ {title:'Research: Elms and Milgram (1966)',blocks:[{t:'p',text:'**Aim:** To see if the obedient participants in Milgram’s research were more likely to display authoritarian personality traits, in comparison to disobedient participants.'},{t:'p',text:'**Participants:** 20 obedient participants, who administered the full 450 volts and 20 disobedient participants, who refused to continue.'},{t:'p',text:'**Method:** Each participant completed several personality questionnaires, including Adorno’s F scale.'},{t:'p',text:'**Findings:** The obedient participants scored higher on the F scale, in comparison to disobedient participants.'},{t:'p',text:'**Conclusion:** Obedience is influenced by the authoritarian personality.'}]},
+ {title:'Other evaluation',blocks:[{t:'list',items:['Milgram and Elms rely on correlational research which means only a relationship can be inferred between obedience and dispositional factors, rather than cause and effect.','There are opposing explanations of obedience. Situational factors such as uniform and proximity can explain obedience. Perhaps both explanations need to be used together.','Middendorp and Meleon (1990) found that less-educated people are more likely to display authoritarian personality characteristics, than well-educated people. Therefore, it is not authoritarian personality characteristics that lead to obedience, but levels of education.']}]}]},
+{id:'k5',label:'5. Resisting social influence',heading:'Knowledge organiser: Resisting Social Influence',cards:[
+ {title:'Social Support',blocks:[{t:'list',items:['Having an ally/someone else who resists conformity or obedience.','Increases your confidence and decreases your fear of ridicule.','This makes you more likely to resist conformity or obedience.']},{t:'p',text:'For example, if you are asked by a teacher to complete a task, but see that others are not completing it, you will feel more confident in being disobedient.'}]},
+ {title:'Social Support: Evaluation',blocks:[{t:'list',items:['**Research support:** In one of Asch’s (1951) variations, one of the confederates was instructed to give the correct answer throughout. In this variation, the rate of conformity dropped to 5%. Therefore, social support does help to resist conformity.','**Research support:** In one of Milgram’s variations, the real participant was paired with two additional who refused to go on and withdrew from the experiment early. In this variation, the percentage of participants who reached 450 volts dropped to 10%. Therefore, social support helps to resist obedience.']}]},
+ {title:'Locus of Control',blocks:[{t:'list',items:['The extent to which people believe they have control over their own lives.','**Internal locus of control:** believe what happens in life is the result of their own behaviour. They are independent and likely to resist social influence.','**External locus of control:** believe that what happens to them is controlled by external factors. They are less likely to resist social influence.']},{t:'p',text:'For example, John is playing with his friends and sees them bully someone. There is normative social influence pressure to join in. John has an internal locus of control, meaning he will hold himself responsible for his actions, so resists pressures to join in.'}]},
+ {title:'Locus of Control: Evaluation',blocks:[{t:'list',items:['**Research support:** Spector (1983) found that individuals with a high internal locus of control were less likely to conform than those with a high external locus of control, but only in situations of normative social influence.','Research suggests that locus of control is more influential when resisting normative social influence than informational.','**Research support:** Oliner & Oliner (1998) interviewed non-Jewish survivors of WWII. They found that those who had resisted orders (e.g. helped Jewish people) were more likely to have a high internal locus of control than those who obeyed the Nazis.']}]}]},
+{id:'k6',label:'6. Minority influence',heading:'Knowledge organiser: Minority Influence',cards:[
+ {title:'What makes a minority influential?',blocks:[{t:'olist',items:['**Consistency:** When minority groups say the same thing over time (diachronic consistency) and the same thing as each other (synchronic consistency).','**Commitment:** When the minority group makes sacrifices or engages in risky behaviour to draw attention to their views.','**Flexibility:** When the minority group is willing to compromise.']}]},
+ {title:'Moscovici (1969)',blocks:[{t:'p',text:'Moscovici (1969) wanted to see if a consistent minority could influence a majority to give an incorrect answer, in a colour perception task.'},{t:'p',text:'172 female participants were told that they were taking part in a colour perception task and were placed in groups of six and shown 36 slides, all varying shades of blue. They had to state the colour of each slide. Two of the six participants were confederates and in one condition (consistent) the two confederates said that all 36 slides were green; in the second condition (inconsistent) the confederates said that 24 of the slides were green and 12 were blue.'},{t:'p',text:'Moscovici found that in the consistent condition, the real participants agreed on 8.2% of the trials, whereas in the inconsistent condition, the real participants only agreed on 1.25% of the trials. This shows that a consistent minority is 6.95% more effective than an inconsistent minority and that consistency is an important factor in minority influence.'}]},
+ {title:'Evaluation of Minority Influence',blocks:[{t:'list',items:['**Research support:** Nemeth (1986) found that when participants were asked to agree on compensation for a victim of a ski lift accident, minorities were more successful when they were flexible (e.g. agreed to a slightly higher amount) rather than inflexible.','Moscovici used a biased sample of 172 female participants from America. As a result, we are unable to generalise the results to other populations, for example, male participants, and we cannot conclude that male participants would respond to minority influence in the same way.','Research often suggests that females are more likely to conform and therefore further research is required to determine the effect of minority influence on male participants.','Moscovici has also been criticised for deceiving his participants, as participants were told that they were taking part in a colour perception test. This also means that Moscovici did not gain fully informed consent.']}]}]}
+]};
+function organisersV(t){
+  const list=KO[t.id]; const U=list.find(u=>u.id===cur.sub)||list[0];
+  add(main,h('p',{class:'muted'},'Knowledge organisers for the 2025 specification. Use them as a quick summary alongside the lessons.'),
+    h('nav',{class:'pills','aria-label':'Knowledge organisers'},list.map(u=>h('a',{href:`#/t/${t.id}/organisers/${u.id}`,'aria-current':u.id===U.id?'page':null},u.label))),
+    h('h2',null,U.heading),
+    U.cards.map(c=>h('div',{class:'card'},h('h3',null,c.title),blocksEl(c.blocks))));
+  const i=list.indexOf(U), nx=list[i+1];
+  if(nx) add(main,h('div',{class:'btns'},h('a',{class:'btn alt',href:`#/t/${t.id}/organisers/${nx.id}`},`Next: ${nx.label}`)));
+}
+
 const INDEX=[];
 Object.values(TOPICS).forEach(t=>t.units.forEach(u=>{
   const base={lab:`${t.name}, ${u.short}`};
@@ -413,6 +459,8 @@ Object.values(TOPICS).forEach(t=>t.units.forEach(u=>{
   if(u.plan) INDEX.push({...base,kind:'Essay plan',title:u.plan.question,text:u.plan.ao1.join(' ')+' '+u.plan.ao3.map(x=>x.text).join(' '),route:`t/${t.id}/plans/${u.id}`});
   u.terms.forEach(x=>INDEX.push({...base,kind:'Key term',title:x.term,text:x.def,route:`t/${t.id}/terms/${u.id}`}));
 }));
+
+Object.keys(KO).forEach(tid=>KO[tid].forEach(o=>o.cards.forEach(c=>INDEX.push({lab:`${TOPICS[tid].name}, Knowledge organiser`,kind:'Knowledge organiser',title:c.title,text:c.blocks.map(blockText).join(' '),route:`t/${tid}/organisers/${o.id}`}))));
 
 /* ================= router (in memory, no reliance on the address bar) ================= */
 const main=$('#main'), side=$('#side');
@@ -486,6 +534,7 @@ function blocksEl(blocks,fmt){
   return out;
 }
 
+
 /* ================= home ================= */
 function homeV(){
   add(main,
@@ -520,7 +569,7 @@ function topicV(){
     if(U) rememberUnit(t.id,U.id); else U=list[0];
     add(main,h('nav',{class:'pills','aria-label':t.fmt==='deck'?'Lessons':'Sections'},list.map(u=>h('a',{href:`#/t/${t.id}/${cur.tab}/${u.id}`,'aria-current':u.id===U.id?'page':null},ragEl(t,u),u.label))));
   }
-  ({learn:learnV,evaluate:evalV,plans:plansV,terms:termsV,practice:practiceV})[cur.tab](t,U);
+  ({learn:learnV,evaluate:evalV,plans:plansV,terms:termsV,practice:practiceV,organisers:organisersV})[cur.tab](t,U);
 }
 function unitHead(U){
   return [h('h2',null,U.heading),
