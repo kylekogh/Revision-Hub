@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword Crack Year 13: AQA Psychology</title>
+<style>
+:root{--bg:#FFF8E7;--card:#FFF3CC;--border:#D4B44A;--accent:#E8C84A;--navy:#1B2A4A;--text:#1A1A1A;
+ --hit:#1B2A4A;--near:#E8C84A;--miss:#B9AE95;--empty:#FFF3CC}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+header{background:var(--navy);color:#FFF8E7;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:22px;letter-spacing:1px}
+header .tag{font-size:13px;opacity:.85}
+.subbar{height:6px;background:var(--accent)}
+.hbtn{background:transparent;border:2px solid #E8C84A;color:#FFF8E7;border-radius:8px;padding:4px 10px;font:bold 14px Arial;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:12px 12px 24px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:12px 14px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.seg{display:inline-flex;border:2px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{background:var(--card);border:0;padding:6px 12px;font:bold 14px Arial;color:var(--text);cursor:pointer}
+.seg button+button{border-left:2px solid var(--border)}
+.seg button.on{background:var(--navy);color:#FFF8E7}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px}
+.badge{display:inline-block;background:var(--navy);color:#FFF8E7;border-radius:6px;padding:0 8px;font-size:13px;font-weight:bold}
+.clue{font-size:17px;margin-top:6px}
+.clue b{color:var(--navy)}
+.cluebtn{background:var(--navy);color:#FFF8E7;border:0;border-radius:8px;padding:6px 14px;font:bold 15px Arial;cursor:pointer}
+#board{display:flex;flex-direction:column;align-items:center;gap:5px;margin:12px 0}
+.row{display:flex;gap:4px}
+.tile{width:var(--ts);height:var(--ts);border:2px solid var(--border);background:var(--empty);border-radius:6px;display:flex;align-items:center;justify-content:center;
+ font-weight:bold;font-size:calc(var(--ts) * .52);text-transform:uppercase;color:var(--text);transition:transform .15s}
+.tile.filled{border-color:var(--navy)}
+.tile.hit{background:var(--hit);border-color:var(--hit);color:#FFF8E7;border-radius:50%}
+.tile.near{background:var(--near);border-color:#B8961E;color:var(--text)}
+.tile.miss{background:var(--miss);border-color:var(--miss);color:#3A3326}
+.tile.given{outline:3px dashed var(--navy);outline-offset:-6px}
+.row.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#msg{min-height:28px;text-align:center;font-weight:bold;color:var(--navy)}
+#kbd{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:6px;user-select:none}
+.krow{display:flex;gap:5px;width:100%;justify-content:center}
+.key{flex:1;max-width:46px;height:50px;border:2px solid var(--border);background:var(--card);border-radius:8px;font:bold 17px Arial;color:var(--text);cursor:pointer;padding:0}
+.key.wide{max-width:80px;flex:1.6;font-size:13px}
+.key.hit{background:var(--hit);color:#FFF8E7;border-color:var(--hit)}
+.key.near{background:var(--near);border-color:#B8961E}
+.key.miss{background:var(--miss);border-color:var(--miss);color:#3A3326}
+.result h2{margin:0 0 4px;color:var(--navy);font-size:22px}
+.answer{font-size:26px;font-weight:bold;letter-spacing:2px;color:var(--navy)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--navy);color:#FFF8E7;border:0;border-radius:8px;padding:8px 16px;font:bold 15px Arial;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--text);border:2px solid var(--border)}
+.score{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.score b{font-size:18px;color:var(--navy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}
+.legend .tile{--ts:30px;display:inline-flex;vertical-align:middle;margin-right:4px}
+#help{position:fixed;inset:0;background:rgba(27,42,74,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}
+#help .card{max-width:560px;max-height:90vh;overflow:auto;margin:0}
+#help h2{margin:0;color:var(--navy)}
+.picker{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.prow{display:flex;gap:8px;align-items:flex-start}
+.plabel{flex:0 0 56px;font:bold 13px Arial;color:var(--navy);padding-top:6px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.chips button{background:var(--card);border:2px solid var(--border);border-radius:999px;padding:4px 12px;font:bold 14px Arial;color:var(--text);cursor:pointer}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#FFF8E7}
+.hidden{display:none!important}
+.small{font-size:13px}
+label.tog{font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>KEYWORD CRACK</h1><div class="tag">Year 13 · AQA A-Level Psychology, whole course · crack the key term in six tries</div></div>
+  <button class="hbtn" id="helpBtn" aria-label="How to play">How to play</button>
+</header>
+<div class="subbar"></div>
+<main>
+  <div id="topicSeg" class="picker" role="group" aria-label="Topic">
+      <div class="prow"><span class="plabel">Year 12</span><div class="chips"><button data-v="si">Social Influence</button><button data-v="mem">Memory</button><button data-v="att">Attachment</button><button data-v="cpmh">Clinical Psych &amp; Mental Health</button><button data-v="app">Approaches</button><button data-v="bio">Biopsychology</button><button data-v="rm">Research Methods</button></div></div>
+      <div class="prow"><span class="plabel">Year 13</span><div class="chips"><button data-v="iad">Issues and Debates</button><button data-v="rel">Relationships</button><button data-v="sch">Schizophrenia</button><button data-v="add">Addiction</button></div></div>
+      <div class="prow"><span class="plabel">&nbsp;</span><div class="chips"><button data-v="mix" class="on">Mixed: all topics</button></div></div>
+    </div>
+  <div class="controls">
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button data-v="daily" class="on">Daily word</button><button data-v="practice">Practice</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="hard"> Hard mode (clue after 2 guesses)</label>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span><span class="badge" id="lessonBadge"></span></span><span id="lenInfo"></span></div>
+    <div class="clue" id="clueBox"></div>
+  </div>
+
+  <div id="board" aria-live="polite"></div>
+  <div id="msg"></div>
+
+  <div class="card result hidden" id="result"></div>
+
+  <div id="kbd"></div>
+
+  <div class="card score" id="scoreBox"></div>
+</main>
+
+<div id="help" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2>How to play</h2>
+    <p>Read the clue and work out the key term. You have <b>six tries</b>. The number of tiles tells you how many letters it has. Type with your keyboard or tap the letters, then press <b>Enter</b>.</p>
+    <p>After each guess the tiles change:</p>
+    <div class="legend">
+      <span><span class="tile hit">A</span> right letter, right place (navy circle)</span>
+      <span><span class="tile near">B</span> in the word, wrong place (gold)</span>
+      <span><span class="tile miss">C</span> not in the word (grey)</span>
+    </div>
+    <p><b>Reveal a letter</b> fills in one correct letter for you, but costs a point. Each word scores 6 points if cracked on the first guess, down to 1 on the sixth.</p>
+    <p><b>Daily word</b> is the same for everyone on the same day, one per topic. <b>Practice</b> gives you as many words as you like. <b>Hard mode</b> hides the clue until you have made two guesses.</p>
+    <p><b>Topics:</b> pick any Year 12 or Year 13 topic, or <b>Mixed</b> to get words from the whole course.</p>
+    <p class="small">Terms and clues come from the class Revision Hub notes for every topic on the AQA 7182 course as taught: Social Influence, Memory, Attachment, Clinical Psychology and Mental Health, Approaches, Biopsychology, Research Methods, Issues and Debates, Relationships, Schizophrenia and Addiction. Spellings follow the notes (British spelling, e.g. internalisation).</p>
+    <div class="btns"><button class="btn" id="helpClose">Let's play</button></div>
+  </div>
+</div>
+
+<script>
+// Each entry: [ANSWER, lesson, clue]. Clues are taken from the Revision Hub notes; "___" stands for the answer.
+const WORDS = {
+si: [
+ ["COMPLIANCE","Conformity: types and explanations","Type of conformity: going along with others in public while privately not changing your opinions. It stops as soon as group pressure stops."],
+ ["INTERNALISATION","Conformity: types and explanations","Type of conformity: genuinely accepting the group norms, giving a private as well as a public change that persists even when the group is absent."],
+ ["CONFORMITY","Conformity: types and explanations","'A change in a person's behaviour or opinions as a result of real or imagined pressure from a person or group of people.' (Aronson 2011)"],
+ ["NORMATIVE","Conformity: types and explanations","___ social influence: agreeing with the majority to gain social approval and be liked. An emotional rather than a cognitive process."],
+ ["INFORMATIONAL","Conformity: types and explanations","___ social influence: agreeing with the majority because you believe it is correct. Most likely in new or ambiguous situations."],
+ ["UNANIMITY","Conformity: variables affecting conformity","The extent to which all the members of a group agree. In Asch's studies this produced the greatest degree of conformity."],
+ ["ASCH","Conformity: variables affecting conformity","Researcher whose line-judging studies (1951, 1955) investigated group size, unanimity and task difficulty."],
+ ["DIFFICULTY","Conformity: variables affecting conformity","Task ___: making the standard and comparison lines more similar in length increased conformity."],
+ ["OBEDIENCE","Obedience: Milgram's research","Following a direct order from an authority figure who has the power to punish when it is not forthcoming."],
+ ["MILGRAM","Obedience: Milgram's research","Researcher (1963) whose baseline study found 65% of participants continued all the way to 450V."],
+ ["CONFEDERATE","Obedience: Milgram's research","A research accomplice posing as a genuine participant. In Milgram's study, 'Mr Wallace' the Learner."],
+ ["PRODS","Obedience: Milgram's research","The four scripted prompts the Experimenter used to encourage continued obedience, such as 'Please continue'."],
+ ["TEACHER","Obedience: Milgram's research","The role always given to the genuine participant in Milgram's study: the person who administered the shocks."],
+ ["PROXIMITY","Obedience: situational variables","Physical closeness of Teacher to Learner. The greater the ___, the lower the obedience."],
+ ["LOCATION","Obedience: situational variables","Situational variable: obedience was 65% at Yale but fell to 47.5% in a run-down office."],
+ ["UNIFORM","Obedience: situational variables","A visible symbol of authority: grey lab coat 65%, ordinary clothes 20%."],
+ ["AGENTIC","Obedience: situational explanations","___ state: feeling you are acting on behalf of an authority figure, so moral responsibility shifts to them."],
+ ["AUTONOMOUS","Obedience: situational explanations","___ state: acting according to your own principles, with a sense of personal responsibility for your actions."],
+ ["LEGITIMACY","Obedience: situational explanations","___ of authority: obedience is more likely when authority is perceived as rightful and granted by society."],
+ ["HIERARCHICAL","Obedience: situational explanations","___ society: organised by levels of power, where people in higher positions are granted authority to give orders."],
+ ["BINDING","Obedience: situational explanations","___ factors: aspects of the situation that keep a person in the agentic state, e.g. gradual escalation."],
+ ["ADORNO","The Authoritarian Personality","Researcher who, with colleagues (1950), proposed the Authoritarian Personality as a dispositional explanation of obedience."],
+ ["DISPOSITIONAL","The Authoritarian Personality","Type of explanation that attributes behaviour to internal characteristics of the individual, such as personality."],
+ ["SCAPEGOATING","The Authoritarian Personality","Displacing hostility onto a less powerful group: a key mechanism in the formation of prejudice according to Adorno."],
+ ["CONVENTIONALISM","The Authoritarian Personality","One dimension of the AP: rigid adherence to traditional social values and norms."],
+ ["ACQUIESCENCE","The Authoritarian Personality","___ bias: the tendency to agree with questionnaire items regardless of their content. A flaw in the F-scale."],
+ ["DISSENTER","Resistance to social influence","A person who breaks from the majority. In Asch's study one dropped conformity to about 5.5%."],
+ ["SUPPORT","Resistance to social influence","Social ___: the presence of others who are not conforming or obeying, which makes it easier to resist."],
+ ["INTERNAL","Resistance to social influence","___ locus of control: believing you control what happens to you. Linked with greater resistance to social influence."],
+ ["ROTTER","Resistance to social influence","Researcher (1966) who described locus of control as a continuum from internal to external."],
+ ["MINORITY","Minority influence","___ influence: a smaller group persuades the majority to change their beliefs or behaviour."],
+ ["CONSISTENCY","Minority influence","Maintaining the same position over time (diachronic) and across members of the minority (synchronic)."],
+ ["COMMITMENT","Minority influence","Demonstrating dedication to the cause, even at personal cost. Signals genuine belief through the augmentation principle."],
+ ["FLEXIBILITY","Minority influence","Willingness to accept valid counter-arguments, so the minority does not appear rigid or dogmatic."],
+ ["SYNCHRONIC","Minority influence","___ consistency: consistency within the minority group, where all members hold the same view."],
+ ["DIACHRONIC","Minority influence","___ consistency: consistency over time, where the minority has held its position for a sustained period."],
+ ["AUGMENTATION","Minority influence","___ principle: making personal sacrifices to support a position makes the minority more persuasive."],
+ ["SNOWBALL","Minority influence","___ effect: more and more people convert to the minority view until it becomes the majority position."],
+ ["MOSCOVICI","Minority influence","Researcher (1969) who first studied minority influence systematically, using blue-green slides."]
+],
+mem: [
+ ["CHUNKING","The multi-store model","Grouping items into meaningful units to extend STM capacity (Miller, 1956)."],
+ ["CODING","The multi-store model","The format in which information is stored: acoustic in STM, semantic in LTM."],
+ ["CAPACITY","The multi-store model","The amount of information held in a memory store at any one time."],
+ ["DURATION","The multi-store model","The length of time information is held before decay or displacement."],
+ ["ACOUSTIC","The multi-store model","The main type of coding in STM: Baddeley (1966) found STM recall was worst for words that sounded similar."],
+ ["SEMANTIC","The multi-store model","The main type of coding in LTM: Baddeley (1966) found LTM recall was worst for words with similar meanings."],
+ ["REHEARSAL","The multi-store model","Maintenance ___: repeating information in STM to prevent decay and transfer it to LTM."],
+ ["SENSORY","The multi-store model","___ register: the initial store, holding information briefly in raw, modality-specific form."],
+ ["HIPPOCAMPUS","The multi-store model","Removed from HM by surgery: his STM stayed intact but he could not form new LTMs."],
+ ["PROCEDURAL","The multi-store model","Type of LTM distinguished by Tulving (1985), alongside episodic and semantic. Often retained in amnesia."],
+ ["EXECUTIVE","The working memory model","Central ___: the supervisory component that allocates attention but does not store information."],
+ ["PHONOLOGICAL","The working memory model","___ loop: the acoustic component, made up of a store ('inner ear') and the articulatory process."],
+ ["SKETCHPAD","The working memory model","Visuo-spatial ___: stores visual and/or spatial information (the 'inner eye')."],
+ ["EPISODIC","The working memory model","___ buffer: added by Baddeley (2000). Integrates information and links working memory to LTM."],
+ ["ARTICULATORY","The working memory model","___ process: the 'inner voice', a maintenance rehearsal loop holding about 2 seconds' worth."],
+ ["SLAVE","The working memory model","___ systems: the phonological loop and visuo-spatial sketchpad, directed by the central executive."],
+ ["PROACTIVE","Interference theory","___ interference: old memories disrupt recall of newer ones (forward-acting)."],
+ ["RETROACTIVE","Interference theory","___ interference: new memories disrupt recall of older ones (backward-acting)."],
+ ["SYNONYMS","Interference theory","In McGeoch & McDonald (1931), a second list of these produced the most interference (1.25 words recalled)."],
+ ["RUGBY","Interference theory","Baddeley & Hitch (1977) studied these players: forgetting matched the number of matches played, not time."],
+ ["SIMILARITY","Interference theory","___ effect: interference is greatest when memories are most alike in content."],
+ ["RETRIEVAL","Retrieval failure","___ failure: information is available in LTM but cannot be accessed because the right cue is absent."],
+ ["ENCODING","Retrieval failure","___ specificity principle (Tulving, 1983): a cue only aids recall if it was present when the memory was first laid down."],
+ ["CONTEXT","Retrieval failure","___-dependent forgetting: poorer recall when the physical environment at retrieval differs from the one at encoding."],
+ ["STATE","Retrieval failure","___-dependent forgetting: poorer recall when how you feel inside (e.g. drowsy vs alert) at retrieval differs from encoding."],
+ ["DIVERS","Retrieval failure","Godden & Baddeley (1975) tested deep-sea ___ learning and recalling word lists on land and underwater."],
+ ["ANTIHISTAMINE","Retrieval failure","Drug Carter & Cassaday (1998) gave participants to cause mild drowsiness."],
+ ["RECOGNITION","Retrieval failure","Type of test that showed NO context effect in Godden & Baddeley (1980), a limitation of retrieval failure."],
+ ["LEADING","EWT: leading questions and post-event discussion","___ question: one that suggests a particular answer through its phrasing, potentially distorting memory."],
+ ["SMASHED","EWT: leading questions and post-event discussion","Verb that produced the highest speed estimate (40.8 mph) and 32% false broken-glass recall in Loftus & Palmer (1974)."],
+ ["SUBSTITUTION","EWT: leading questions and post-event discussion","Loftus's proposal that post-event information replaces the original memory trace."],
+ ["LOFTUS","EWT: leading questions and post-event discussion","Researcher who, with Palmer (1974), showed the verb in a question altered speed estimates."],
+ ["GABBERT","EWT: leading questions and post-event discussion","Researcher (2003): 71% of the discussion group recalled information they could not have seen; 0% in the control group."],
+ ["WEAPON","EWT: anxiety","___ focus effect: attention drawn to a threatening object such as a knife reduces recall of peripheral details, including the face."],
+ ["TUNNEL","EWT: anxiety","___ theory: anxiety narrows attention to the central threatening stimulus."],
+ ["ANXIETY","EWT: anxiety","A state of emotional and physical arousal. Its effect on EWT accuracy is contradictory."],
+ ["CELERY","EWT: anxiety","Unusual but non-threatening object Mitchell et al. (1998) used in place of a weapon."],
+ ["COGNITIVE","The cognitive interview","___ interview: Fisher & Geiselman's (1992) police interview method based on memory research."],
+ ["PERSPECTIVE","The cognitive interview","Change ___: CI technique of recalling events from the viewpoint of another person present."],
+ ["RAPPORT","The cognitive interview","Building ___ with the witness was one addition in the Enhanced Cognitive Interview (Fisher et al., 1987)."],
+ ["REINSTATE","The cognitive interview","___ the context: CI technique of mentally returning to the scene (weather, smells, emotions)."]
+],
+att: [
+ ["ATTACHMENT", "Animal Studies of Attachment", "A strong emotional bond between an infant and their caregiver, characterised by seeking closeness and showing distress on separation."],
+ ["MONOTROPY", "Animal Studies of Attachment", "Bowlby's idea (informed by Harlow) that infants have one primary attachment figure — the most important bond."],
+ ["IMPRINTING", "Animal Studies of Attachment", "An innate process by which newly hatched birds attach to and follow the first moving object they see (Lorenz)."],
+ ["LORENZ", "Bowlby's Monotropic Theory", "Ethologist (1935) who first observed imprinting. His geese imprinted on the first moving object they saw, suggesting attachment is not about feeding."],
+ ["HARLOW", "Bowlby's Monotropic Theory", "Researcher who worked with rhesus monkeys. When frightened they always went to the cloth mother, even though it provided no food."],
+ ["ETHOLOGIST", "Animal Studies of Attachment", "A scientist who studies animal behaviour in its natural environment — Lorenz was one of the most prominent."],
+ ["BOWLBY", "Bowlby's Monotropic Theory", "Researcher whose 44 Thieves Study (1944) linked affectionless psychopathy to early maternal deprivation."],
+ ["AINSWORTH", "Cultural Variations in Attachment", "Researcher who devised the Strange Situation: a controlled observation procedure assessing attachment security through a series of 7 episodes."],
+ ["SECURE", "The Strange Situation", "___ base: The caregiver as a safe haven from which the ___ attached infant can explore."],
+ ["AVOIDANT", "The Strange Situation", "Insecure-___: Little separation/stranger anxiety; avoids caregiver on reunion — 20–25% of British babies."],
+ ["RESISTANT", "The Strange Situation", "Insecure-___: High separation anxiety; clingy; seeks but resists comfort on reunion — ~3% of British babies."],
+ ["DEPRIVATION", "Maternal Deprivation", "Losing an attachment figure who was previously present — the key term in Bowlby's theory."],
+ ["PRIVATION", "Maternal Deprivation", "Never forming an attachment at all: Rutter's distinction, more severe and less reversible than losing an attachment figure."],
+ ["SEPARATION", "Maternal Deprivation", "Simply not being in physical proximity to the caregiver — does not constitute deprivation unless emotional care is also absent."],
+ ["RUTTER", "Institutionalisation", "The most intensive study on the effects of institutional care was the English and Romanian Adoptees (ERA) project led by Sir Michael ___ and colleagues (1998, 2010)."],
+ ["ROMANIAN", "Institutionalisation", "___ adoptees: Children placed in severely under-resourced ___ institutions after Ceaușescu's fall in 1989."],
+ ["DISINHIBITED", "Institutionalisation", "___ attachment: An attachment disorder characterised by indiscriminate attention-seeking and social behaviour directed at all adults."],
+ ["TAKAHASHI", "Cultural Variations in Attachment", "For example, the van IJzendoorn and Kroonenberg analysis included research by a German team (Grossmann et al., 1981) and Keiko ___ (1986) who is Japanese."],
+ ["KROONENBERG", "Cultural Variations in Attachment", "van IJzendoorn & ___: Conducted the key meta-analysis of 32 cross-cultural Strange Situation studies across 8 countries (1988)."],
+ ["COLLECTIVIST", "Cultural Variations in Attachment", "___ culture: A culture that prioritises group goals, interdependence and family loyalty over individual needs."],
+ ["INDIVIDUALIST", "Cultural Variations in Attachment", "___ culture: A culture that prioritises individual goals, autonomy and independence."],
+ ["EMIC", "Cultural Variations in Attachment", "___ approach: Studying behaviour from within the cultural context — allowing for culturally specific interpretations."],
+ ["ETIC", "Cultural Variations in Attachment", "___ approach: Studying behaviour using the same measures across cultures — assuming universal behaviours."],
+ ["RELEASERS", "Bowlby's Monotropic Theory", "Social ___: Innate behaviours in infants (smiling, crying, gripping) that elicit caregiving responses from adults."],
+ ["CONTINUITY", "Bowlby's Monotropic Theory", "___ hypothesis: Bowlby's prediction that early attachment type will persist and influence later childhood and adult relationships."],
+ ["CUPBOARD", "Learning Theory of Attachment", "___ love: The informal term for learning theory's explanation — infants attach to whoever 'fills their ___' (provides food)."],
+ ["REINFORCER", "Learning Theory of Attachment", "Secondary ___: A stimulus that has no intrinsic value but becomes rewarding through association with a primary ___ (food)."],
+ ["HAZAN", "Early Attachment and Later Relationships", "___ & Shaver (1987): 'Love Quiz' questionnaire study of attachment type and adult romantic relationship quality."],
+ ["SHAVER", "Early Attachment and Later Relationships", "Hazan & ___ (1987): 'Love Quiz' questionnaire study of attachment type and adult romantic relationship quality."],
+ ["RETROSPECTIVE", "Early Attachment and Later Relationships", "___ research: Studies that ask adults to recall childhood experiences — a validity concern due to potential inaccuracy or distortion of memory."],
+ ["STRANGER", "The Strange Situation", "___ anxiety: Wariness or distress shown by an infant in the presence of an unfamiliar person."],
+ ["REUNION", "The Strange Situation", "___ behaviour: How the infant responds when the caregiver returns — the most informative behaviour for classifying attachment type."],
+ ["PSYCHOPATHY", "Maternal Deprivation", "Affectionless ___: Inability to experience guilt or strong emotion for others; lack of empathy and remorse — linked by Bowlby to early deprivation."],
+ ["THIEVES", "Maternal Deprivation", "44 ___ Study: Bowlby (1944) — found that 12 of 14 affectionless psychopaths among juvenile ___ had experienced early maternal deprivation."],
+ ["THRESHOLD", "Institutionalisation", "Critical ___: The ERA finding that adoption before 6 months produced largely normal development; after 6 months, lasting effects were more likely."],
+ ["CRITICAL", "Animal Studies of Attachment", "___ period: A biologically determined window of time during which imprinting (or attachment) must occur — after which it is impossible."],
+ ["SENSITIVE", "Animal Studies of Attachment", "___ period: In humans, a period after birth during which attachment forms most easily — less fixed than the critical period in birds."],
+ ["KAGAN", "The Strange Situation", "Jerome ___ (1982) suggested that genetically influenced anxiety levels could account for variations in behaviour, meaning the Strange Situation may not actually measure attachment itself."],
+ ["ADOPTEES", "Institutionalisation", "Romanian ___: Children placed in severely under-resourced Romanian institutions after Ceaușescu's fall in 1989."],
+ ["DRIVE", "Learning Theory of Attachment", "___ reduction: Dollard & Miller's idea that hunger creates a ___ state; food reduces this ___; caregiver satisfying the ___ becomes attached to."],
+ ["CLOTH", "Animal Studies of Attachment", "When frightened, monkeys always went to the ___ mother — even though it provided no food."],
+ ["GEESE", "Learning Theory of Attachment", "Lorenz's ___ also imprinted on the first moving object — suggesting attachment is not about feeding."],
+ ["RHESUS", "Animal Studies of Attachment", "Harlow worked with ___ monkeys, much more similar to humans than Lorenz's birds."]
+],
+cpmh: [
+ ["PHOBIA", "Phobias", "An irrational fear of an object or situation."],
+ ["DEPRESSION", "Depression", "A mental health condition characterised by low mood and low energy levels."],
+ ["OBSESSIONS", "Obsessive-compulsive disorder (OCD)", "OCD – characterised by either ___ (recurring thoughts, images, etc.) and/or compulsions (repetitive behaviours such as handwashing)."],
+ ["COMPULSIONS", "Obsessive-compulsive disorder (OCD)", "OCD – characterised by either obsessions (recurring thoughts, images, etc.) and/or ___ (repetitive behaviours such as handwashing)."],
+ ["JAHODA", "Definitions in the field of mental health (1)", "Marie ___ (1958) suggested criteria for good mental health; not meeting them is deviation from ideal mental health."],
+ ["FLOODING", "The behavioural approach to treating phobias", "A behavioural therapy in which a person with a phobia is exposed to an extreme form of a phobic stimulus in order to reduce anxiety triggered by that stimulus."],
+ ["HIERARCHY", "The behavioural approach to treating phobias", "In systematic desensitisation, a ___ of anxiety-provoking situations related to the phobic stimulus is drawn up."],
+ ["RELAXATION", "The behavioural approach to treating phobias", "In systematic desensitisation the person works their way through the hierarchy whilst maintaining ___."],
+ ["DESENSITISATION", "The behavioural approach to treating phobias", "Systematic ___: A behavioural therapy designed to reduce an unwanted response, such as anxiety. SD involves drawing up a hierarchy of anxiety-provoking situations related to a person's phobic stimulus, teaching the person to relax, and then exposing them to increasingly challenging phobic situations."],
+ ["TRIAD", "The cognitive approach to explaining depression", "Negative ___: Beck proposed that there are three kinds of negative thinking that contribute to becoming depressed: negative views of the world, the future and the self."],
+ ["BECK", "The cognitive approach to explaining depression", "American psychiatrist Aaron ___ (1967) took a cognitive approach to explaining why some people are more vulnerable to depression than others."],
+ ["ELLIS", "The cognitive approach to explaining depression", "___ defined irrational thoughts not as illogical or unrealistic thoughts, but as any thoughts that interfere with us being happy and free from pain."],
+ ["IRRATIONAL", "The cognitive approach to treating depression", "___ thoughts: Also called dysfunctional thoughts. In Ellis's model and therapy, these are defined as thoughts that are likely to interfere with a person's happiness."],
+ ["SEROTONIN", "The biological approach to explaining OCD", "Genes that have been studied in relation to OCD include those associated with the action of dopamine as well as ___."],
+ ["SSRI", "The biological approach to treating OCD", "Selective serotonin reuptake inhibitor: a class of antidepressant drug used to treat OCD (abbreviation)."],
+ ["TRICYCLICS", "The biological approach to treating OCD", "___ (an older type of antidepressant) are sometimes used, such as clomipramine."],
+ ["POLYGENIC", "The biological approach to explaining OCD", "However, like many conditions, OCD seems to be ___."],
+ ["AGORAPHOBIA", "Phobias", "___ is an excessive fear of certain situations, including being outside or in a public place."],
+ ["AVOIDANCE", "The behavioural approach to treating phobias", "This may be because, without the option of ___ behaviour, the client quickly learns that the phobic stimulus is harmless."],
+ ["MOWRER", "The behavioural approach to explaining phobias", "___ suggested that whenever we avoid a phobic stimulus we successfully escape the fear and anxiety that we would have experienced if we had remained there."],
+ ["INFREQUENCY", "Definitions in the field of mental health (2)", "Statistical ___: Occurs when an individual has a less common characteristic, for example being more depressed or less intelligent than most of the population."],
+ ["DEVIATION", "Definitions in the field of mental health (1)", "___ from ideal mental health: Occurs when someone does not meet a set of criteria for good mental health."],
+ ["NORMS", "Definitions in the field of mental health (1)", "Deviation from social/cultural ___: Concerns behaviour that is different from the accepted standards of behaviour in a community or society."],
+ ["HOARDING", "Obsessive-compulsive disorder (OCD)", "___ disorder – the compulsive gathering of possessions and the inability to part with anything, regardless of its value."],
+ ["PREPAREDNESS", "The behavioural approach to explaining phobias", "This is called ___ (Seligman 1971)."],
+ ["EXTINCTION", "The behavioural approach to treating phobias", "In classical conditioning terms this process is called ___."],
+ ["SCHEMA", "The cognitive approach to explaining depression", "People use ___ to interpret the world, so if a person has a negative self-___ they interpret all information about themselves in a negative way."],
+ ["ENDOGENOUS", "The cognitive approach to explaining depression", "One limitation of Ellis's ABC model of depression is that it only explains reactive depression and not ___ depression."],
+ ["REACTIVE", "The cognitive approach to explaining depression", "One limitation of Ellis's ABC model of depression is that it only explains ___ depression and not endogenous depression."],
+ ["PLACEBO", "The biological approach to treating OCD", "All 17 studies showed significantly better outcomes for SSRIs than for the ___ conditions."],
+ ["ANTIDEPRESSANTS", "The biological approach to treating OCD", "These are a different class of ___ drugs and, like clomipramine, are a second line of defence for people who don't respond to SSRIs."],
+ ["ANXIETY", "Obsessive-compulsive disorder (OCD)", "OCD is regarded as a particularly unpleasant emotional experience because of the powerful ___ that accompanies both obsessions and compulsions."],
+ ["PSYCHOMOTOR", "Depression", "In some cases depression can lead to the opposite effect, known as ___ agitation."],
+ ["SELIGMAN", "Definitions in the field of mental health (2)", "David Rosenhan and Martin ___ (1989) have proposed some additional signs that can be used to determine when someone is not coping."],
+ ["STATISTICAL", "Definitions in the field of mental health (2)", "___ infrequency: a definition where abnormality is a less common characteristic, e.g. IQ scores far from the mean on a normal distribution."],
+ ["ACTUALISATION", "Definitions in the field of mental health (1)", "In particular the concept of self-___ would probably be dismissed as self-indulgent in much of the world."],
+ ["EXPOSURE", "The behavioural approach to treating phobias", "___ therapies: behavioural treatments for phobias, such as systematic desensitisation and flooding."],
+ ["ACTIVATION", "The cognitive approach to treating depression", "The goal of behavioural ___ is to work with individuals with depression to gradually decrease their avoidance and isolation, and increase their engagement in activities that have been shown to improve mood, e.g. exercising, going out to dinner, etc."],
+ ["DISPUTE", "The cognitive approach to treating depression", "Rational emotive behaviour therapy (REBT) extends Ellis's ABC model to an ABCDE model – D stands for ___ and E for effect."]
+],
+app: [
+ ["PAVLOV","The behaviourist approach","Researcher (1927) who first demonstrated classical conditioning, with dogs, a bell and food."],
+ ["SKINNER","The behaviourist approach","Researcher (1938) who developed operant conditioning, studying rats and pigeons in a specially designed box."],
+ ["WATSON","The behaviourist approach","Researcher who first described the behaviourist approach (1913) and rejected introspection."],
+ ["SLATE","The behaviourist approach","Blank ___ (tabula rasa): the behaviourist idea that we are born with no innate tendencies, so all behaviour is learned."],
+ ["SALIVATION","The behaviourist approach","In Pavlov's research, the unconditioned response to food, which the bell later produced on its own."],
+ ["EXTINCTION","The behaviourist approach","When the conditioned response disappears because the CS is repeatedly presented without the UCS."],
+ ["GENERALISATION","The behaviourist approach","In classical conditioning: responding to stimuli that are similar to the conditioned stimulus."],
+ ["DISCRIMINATION","The behaviourist approach","In classical conditioning: responding only to the specific CS and not to similar stimuli."],
+ ["REINFORCEMENT","The behaviourist approach","Positive or negative ___: a consequence that increases the likelihood a behaviour will be repeated."],
+ ["PUNISHMENT","The behaviourist approach","An unpleasant consequence following a behaviour, which decreases the likelihood it will be repeated."],
+ ["BANDURA","Social learning theory","Researcher (1977) who proposed social learning theory as a development of the behaviourist approach."],
+ ["IMITATION","Social learning theory","Copying the behaviour of a model who has been observed."],
+ ["IDENTIFICATION","Social learning theory","In SLT: associating yourself with a role model (similar, attractive or high status), which makes imitation more likely."],
+ ["VICARIOUS","Social learning theory","___ reinforcement: learning from observing the consequences of other people's behaviour rather than experiencing them directly."],
+ ["MEDIATIONAL","Social learning theory","___ processes: the four cognitive factors between observing and imitating a behaviour."],
+ ["ATTENTION","Social learning theory","Mediational process: the extent to which we notice and focus on a model's behaviour."],
+ ["RETENTION","Social learning theory","Mediational process: how well the observed behaviour is remembered."],
+ ["MOTIVATION","Social learning theory","Mediational process: the will to perform the behaviour, based on the expectation of reward or punishment."],
+ ["BOBO","Social learning theory","The doll that children saw an adult hit and shout 'Pow!' at in Bandura et al. (1961)."],
+ ["RECIPROCAL","Social learning theory","___ determinism: Bandura's idea that behaviour, personal factors and the environment all influence each other."],
+ ["SCHEMA","The cognitive approach","A mental framework of beliefs and expectations, developed through experience, that influences how we process new information."],
+ ["INFERENCE","The cognitive approach","A conclusion about mental processes drawn indirectly from observable behaviour."],
+ ["THEORETICAL","The cognitive approach","___ model: a simplified representation of a cognitive process, using boxes and arrows to show information flow."],
+ ["COMPUTER","The cognitive approach","This provided a metaphor for the mind: input, processing, output."],
+ ["NEUROSCIENCE","The cognitive approach","Cognitive ___: the scientific study of the neural basis of mental processes, e.g. using fMRI and EEG."],
+ ["MACHINE","The cognitive approach","___ reductionism: the criticism that comparing the mind to a computer ignores emotion and motivation."],
+ ["GENOTYPE","The biological approach","The genetic makeup of an individual: the set of genes inherited from parents."],
+ ["PHENOTYPE","The biological approach","The observable characteristics of an individual, determined by both genes and the environment."],
+ ["EVOLUTION","The biological approach","The process by which traits that enhance survival and reproduction become more common in successive generations."],
+ ["DARWIN","The biological approach","Proposed (1859) that traits which enhance survival and reproduction are naturally selected."],
+ ["NEUROCHEMISTRY","The biological approach","The role of chemicals (neurotransmitters) in the nervous system in influencing behaviour and mental states."],
+ ["SEROTONIN","The biological approach","Neurotransmitter: low levels have been linked to depression."],
+ ["DOPAMINE","The biological approach","Neurotransmitter: excess levels have been linked to schizophrenia."],
+ ["TWIN","The biological approach","___ studies compare MZ and DZ pairs to test the genetic contribution to a trait."],
+ ["FREUD","The psychodynamic approach","Suggested the conscious mind is merely the 'tip of the iceberg'."],
+ ["UNCONSCIOUS","The psychodynamic approach","The part of the mind outside conscious awareness: contains repressed memories, drives and instincts."],
+ ["SUPEREGO","The psychodynamic approach","The moral part of personality, formed through identification with the same-sex parent in the phallic stage."],
+ ["REPRESSION","The psychodynamic approach","Defence mechanism: forcing a distressing memory out of the conscious mind."],
+ ["DENIAL","The psychodynamic approach","Defence mechanism: refusing to acknowledge some aspect of reality."],
+ ["DISPLACEMENT","The psychodynamic approach","Defence mechanism: transferring feelings from the true source of distress onto a substitute target."],
+ ["FIXATION","The psychodynamic approach","Getting 'stuck' at a psychosexual stage, causing psychological problems in adult life (e.g. smoking after the oral stage)."],
+ ["PHALLIC","The psychodynamic approach","Psychosexual stage (3 to 6 years) of the Oedipus/Electra conflict, when the Superego forms."],
+ ["LATENCY","The psychodynamic approach","Psychosexual stage (6 to puberty) in which sexual urges are repressed and social skills develop."],
+ ["OEDIPUS","The psychodynamic approach","___ complex: a boy's unconscious desire for his mother, seeing his father as a rival."],
+ ["MASLOW","The humanistic approach","Researcher (1943) who proposed that humans are motivated by a hierarchy of needs."],
+ ["ROGERS","The humanistic approach","Researcher who developed client-centred therapy, providing unconditional positive regard."],
+ ["ACTUALISATION","The humanistic approach","Self-___: the top of Maslow's hierarchy, the innate drive to fulfil your full potential."],
+ ["PHYSIOLOGICAL","The humanistic approach","The bottom level of Maslow's hierarchy: food, water, sleep."],
+ ["CONGRUENCE","The humanistic approach","The degree of match between the self-concept and the ideal self. Greater ___ means better psychological health."],
+ ["WORTH","The humanistic approach","Conditions of ___: conditions placed on love by others, which children internalise to gain approval."],
+ ["UNCONDITIONAL","The humanistic approach","___ positive regard: acceptance and support of a person regardless of what they say or do."],
+ ["INTERACTIONIST","Comparison of approaches","The position most modern psychologists adopt: behaviour results from nature and nurture working together."],
+ ["ECLECTIC","Comparison of approaches","___ approach: using the most appropriate concepts and methods from several approaches, not just one."],
+ ["REDUCTIONISM","Comparison of approaches","The belief that complex behaviour can be explained by breaking it down into simpler component parts."],
+ ["HOLISM","Comparison of approaches","The view that behaviour can only be fully understood by considering the whole person in context."],
+ ["DETERMINISM","Comparison of approaches","The view that all behaviour is caused by internal or external factors over which we have no control."],
+ ["PSYCHIC","Comparison of approaches","___ determinism: the psychodynamic view that behaviour is determined by unconscious drives and childhood experiences."]
+],
+bio: [
+ ["NEURON", "Neurons and synaptic transmission", "The basic building blocks of the nervous system, ___ are nerve cells that process and transmit messages through electrical and chemical signals."],
+ ["AXON", "Neurons and synaptic transmission", "Motor neurons have short dendrites and a long ___. Terminal boutons sit at its end."],
+ ["DENDRITES", "Neurons and synaptic transmission", "Sensory neurons have long ___ and short axons."],
+ ["SYNAPSE", "Neurons and synaptic transmission", "The gap that separates neighbouring neurons, across which chemical messages are sent in synaptic transmission."],
+ ["VESICLES", "Neurons and synaptic transmission", "The action potential then causes the release of neurotransmitters from tiny sacs called synaptic ___."],
+ ["MYELIN", "Neurons and synaptic transmission", "The ___ sheath mainly covers the axon of a neuron, with Schwann cells and nodes of Ranvier."],
+ ["ADRENALINE", "The nervous system and the endocrine system", "A hormone (produced by the adrenal glands) which is part of the human body's immediate stress response system."],
+ ["CORTISOL", "The nervous system and the endocrine system", "___ helps deal with longer-term stress, e.g. release of glucose into the bloodstream to provide energy to sustain the fight or flight response.)"],
+ ["PITUITARY", "The nervous system and the endocrine system", "(The HPA axis (hypothalamic + ___ + adrenal cortex) is the longer-term stress response (and not part of the fight or flight response)."],
+ ["HYPOTHALAMUS", "The nervous system and the endocrine system", "The main glands of the endocrine system are the ___, pituitary, thyroid, parathyroid, adrenals, pancreas, ovaries (female), testes (male) and kidneys."],
+ ["THYROXINE", "The nervous system and the endocrine system", "For example, the thyroid gland produces the hormone ___."],
+ ["GLAND", "The nervous system and the endocrine system", "An organ in the body that produces hormones."],
+ ["HORMONES", "The nervous system and the endocrine system", "Chemical substances that circulate in the bloodstream and only affect target organs. They are produced in large quantities but disappear quickly."],
+ ["ENDOCRINE", "The nervous system and the endocrine system", "___ system: One of the body's major information systems that instructs glands to release hormones directly into the bloodstream."],
+ ["AUTONOMIC", "The nervous system and the endocrine system", "___ nervous system: Transmits information to and from internal bodily organs. It is '___' as the system operates involuntarily (i.e. automatic)."],
+ ["SOMATIC", "The nervous system and the endocrine system", "___ nervous system: Both receives and transmits information from the CNS to sensory organs (e.g. muscles, skin) and vice versa."],
+ ["SYMPATHETIC", "The nervous system and the endocrine system", "The ___ branch of the ANS, with the adrenal medulla, produces the immediate fight or flight response."],
+ ["PARASYMPATHETIC", "The nervous system and the endocrine system", "Branch of the autonomic nervous system that acts as a 'brake', reducing the body activities increased during fight or flight."],
+ ["EXCITATION", "Neurons and synaptic transmission", "When a neurotransmitter, such as glutamate, increases the positive charge of the postsynaptic neuron."],
+ ["INHIBITION", "Neurons and synaptic transmission", "When a neurotransmitter, such as GABA, increases the negative charge of the postsynaptic neuron."],
+ ["SUMMATION", "Neurons and synaptic transmission", "Whether a postsynaptic neuron fires is determined by the process of ___."],
+ ["GLUTAMATE", "Neurons and synaptic transmission", "In contrast, ___ causes excitation of the postsynaptic neuron by increasing its positive charge and making it more likely to fire."],
+ ["GABA", "Neurons and synaptic transmission", "For instance, the neurotransmitter ___ causes inhibition in the postsynaptic neuron, resulting in the neuron becoming more negatively charged and less likely to 'fire' (transmit an electrical signal)."],
+ ["BROCA", "Localisation of function in the brain", "___'s area: An area of the frontal lobe in the left hemisphere (in most people), responsible for speech production."],
+ ["WERNICKE", "Localisation of function in the brain", "___'s area: An area of the temporal lobe (encircling the auditory cortex) in the left hemisphere (in most people), responsible for language comprehension."],
+ ["LATERALISATION", "Hemispheric lateralisation and split-brain research", "Hemispheric ___: The idea that the two halves (hemispheres) of the brain are functionally different and that certain mental processes and behaviours are mainly controlled by one hemisphere rather than the other, as in the example of language (which is localised as well as lateralised)."],
+ ["PLASTICITY", "Plasticity and functional recovery of the brain after trauma", "This describes the brain's tendency to change and adapt as a result of experience and new learning."],
+ ["SPERRY", "Hemispheric lateralisation and split-brain research", "Roger ___ (1968) devised a system to study how two separated hemispheres deal with, for example, speech and vision."],
+ ["LOCALISATION", "Localisation of function in the brain", "___ of function: The theory that different areas of the brain are responsible for specific behaviours, processes or activities."],
+ ["HEMISPHERES", "Localisation of function in the brain", "At the back of the frontal lobes (in both ___) is the motor centre which controls voluntary movement in the opposite side of the body."],
+ ["SOMATOSENSORY", "Localisation of function in the brain", "___ centre: An area of the parietal lobes of each hemisphere that processes sensory information such as touch."],
+ ["AUDITORY", "Localisation of function in the brain", "___ centre: Located in the temporal lobes of each hemisphere and concerned with the analysis of speech-based information."],
+ ["OCCIPITAL", "Hemispheric lateralisation and split-brain research", "Visual centre: a part of the ___ lobes of each hemisphere that receives and processes visual information."],
+ ["PARIETAL", "Localisation of function in the brain", "At the front of both ___ lobes is the somatosensory centre which is separated from the motor centre by a 'valley' called the central sulcus."],
+ ["TEMPORAL", "Localisation of function in the brain", "In addition, damage to a specific area of the left ___ lobe, Wernicke's area, may affect the ability to comprehend language."],
+ ["FRONTAL", "Localisation of function in the brain", "At the back of the ___ lobes (in both hemispheres) is the motor centre which controls voluntary movement in the opposite side of the body."],
+ ["EPILEPSY", "Hemispheric lateralisation and split-brain research", "This surgical procedure is a treatment for ___ because it reduces the characteristic 'electrical storm' across hemispheres."],
+ ["RELAY", "Neurons and synaptic transmission", "___ neurons: These connect the sensory neurons to the motor or other ___ neurons. They have short dendrites and short axons."],
+ ["SENSORY", "Neurons and synaptic transmission", "___ neurons: These carry messages from the PNS (peripheral nervous system) to the CNS. They have long dendrites and short axons."],
+ ["ACETYLCHOLINE", "Neurons and synaptic transmission", "For instance, ___ (ACh) is found at each point where a motor neuron meets a muscle, and upon its release, it will cause muscles to contract."],
+ ["RANVIER", "Neurons and synaptic transmission", "Nodes of ___: labelled along the axon of a neuron, with the myelin sheath and Schwann cells."],
+ ["BOUTONS", "Neurons and synaptic transmission", "Finally, at the end of the axon are terminal ___ that communicate with dendrites of other neurons, across a gap known as the synapse."],
+ ["MEDULLA", "The nervous system and the endocrine system", "(sympathetic + adrenal ___) This is the immediate fight or flight response which causes a part of the adrenal glands (the adrenal ___) to release the stress hormone adrenaline."],
+ ["ADRENAL", "The nervous system and the endocrine system", "(The HPA axis (hypothalamic + pituitary + ___ cortex) is the longer-term stress response (and not part of the fight or flight response)."],
+ ["APHASIA", "Localisation of function in the brain", "Damage to Broca's area causes Broca's ___ which is characterised by speech that is slow, laborious and lacking in fluency."],
+ ["RECOVERY", "Plasticity and functional recovery of the brain after trauma", "Functional ___: The brain's ability to redistribute or transfer functions usually performed by a damaged area(s) to other, undamaged area(s) of the brain."],
+ ["CALLOSUM", "Hemispheric lateralisation and split-brain research", "A 'split-brain' operation involves severing nerve fibres such as the corpus ___ that connect the right and left hemispheres."]
+],
+rm: [
+ ["HYPOTHESIS", "Experimental method", "A clear, precise, testable statement that states the relationship between the variables to be investigated."],
+ ["OPERATIONALISE", "Experimental method", "To clearly define variables in terms of how they can be measured."],
+ ["VARIABLE", "Experimental method", "Dependent ___: The ___ that is measured by the researcher. Any effect on the DV should be caused by the change in the IV."],
+ ["EXTRANEOUS", "Research issues", "___ variable: Any variable, other than the independent variable (IV), that may affect the dependent variable (DV) if it is not controlled."],
+ ["RANDOMISATION", "Research issues", "The use of chance methods (e.g. tossing a coin or random number generators) to control for the effects of bias when designing materials and deciding the order of experimental conditions."],
+ ["STANDARDISATION", "Research issues", "Using exactly the same formalised procedures and instructions for all participants in a research study."],
+ ["DEMAND", "Research issues", "___ characteristics: Any cue from the researcher or from the research situation that may be interpreted by participants as revealing the purpose of an investigation."],
+ ["INVESTIGATOR", "Research issues", "___ effects: Any effect of the ___'s behaviour (conscious or unconscious) on the research outcome (the DV)."],
+ ["MATCHED", "Experimental designs", "___ pairs design: Pairs of participants are first ___ on some variable(s) that may affect the dependent variable."],
+ ["REPEATED", "Experimental designs", "___ measures design: All participants take part in all conditions of the experiment."],
+ ["FIELD", "Types of experiment", "___ experiment: An experiment that takes place in a natural setting within which the researcher deliberately changes the IV and records the effect on the DV."],
+ ["QUASI", "Types of experiment", "___-experiment: A study that is almost an experiment but lacks key ingredients. The IV is not determined by anyone (the researcher or any other person) – the 'variables' simply exist, such as being old or young."],
+ ["LABORATORY", "Types of experiment", "___ experiment: An experiment that takes place in a controlled environment (not necessarily a 'lab') within which the researcher deliberately changes the IV and records the effect on the DV, whilst maintaining strict control of extraneous variables."],
+ ["POPULATION", "Sampling", "The entire group of individuals who are the focus of the researcher's interest, from which a smaller sample (the participants) is drawn."],
+ ["SAMPLE", "Sampling", "A group of individuals who take part in a research investigation. The ___ is drawn from a population and is presumed to be representative of that population, i.e. it represents 'fairly' the population being studied."],
+ ["OPPORTUNITY", "Mathematical content", "___ sample: the researcher simply asks whoever is nearby and available at the time, e.g. people walking past in the street."],
+ ["VOLUNTEER", "Sampling", "A ___ sample involves participants selecting themselves to be part of the sample; hence, it is also referred to as self-selection."],
+ ["STRATIFIED", "Sampling", "In a ___ sample of 20 participants there would be eight United fans, eight City, three Bolton fans and one solitary Leeds supporter."],
+ ["SYSTEMATIC", "Sampling", "A ___ sample is when every nth member of the target population is selected, for example every 3rd house on a street or every 5th pupil on a school register."],
+ ["DECEPTION", "Ethical issues and ways of dealing with them", "Prior general consent – participants give their permission to take part in a number of different studies – including one that will involve ___."],
+ ["CONSENT", "Observational techniques", "In contrast, overt observations are when participants know their behaviour is being observed and have given their informed ___ beforehand."],
+ ["CONFIDENTIALITY", "Ethical issues and ways of dealing with them", "___ refers to our right, enshrined in law under the Data Protection Act, to have any personal data protected."],
+ ["DEBRIEF", "Ethical issues and ways of dealing with them", "After the research has taken place, participants are given a ___ (told the true aims and offered support)."],
+ ["PRIVACY", "Types of experiment", "If participants are unaware they are being studied they cannot consent to being studied and such research might constitute an invasion of ___."],
+ ["PILOT", "Pilot studies (and more)", "___ study: A small-scale version of an investigation that takes place before the real investigation is conducted."],
+ ["COVERT", "Observational techniques", "___ observation: Participants' behaviour is watched and recorded without their knowledge or consent."],
+ ["OVERT", "Observational techniques", "___ observation: Participants' behaviour is watched and recorded with their knowledge and consent."],
+ ["NATURALISTIC", "Observational techniques", "___ observation: Watching and recording behaviour in the setting within which it would normally occur."],
+ ["INTERVIEW", "Self-report techniques", "A 'live' encounter (face-to-face or on the phone) where one person asks a set of questions to assess another person's thoughts and/or experiences."],
+ ["QUESTIONNAIRE", "Self-report techniques", "A set of written questions (sometimes referred to as 'items') used to assess a person's thoughts and/or experiences."],
+ ["CORRELATION", "Correlations", "A mathematical technique in which a researcher investigates an association between two variables, called co-variables."],
+ ["SCATTERGRAM", "Presentation of quantitative data", "A type of graph that represents the strength and direction of the relationship between co-variables in a correlational analysis."],
+ ["QUALITATIVE", "Types of data", "___ data: Data that is expressed in words and non-numerical (although ___ data may be converted to numbers for the purposes of analysis)."],
+ ["QUANTITATIVE", "Types of data", "___ data: Data that can be counted, usually given as numbers."],
+ ["MEDIAN", "Measures of central tendency and dispersion", "The central value in a set of data when values are arranged from lowest to highest."],
+ ["MODE", "Measures of central tendency and dispersion", "The most frequently occurring value in a set of data."],
+ ["RANGE", "Measures of central tendency and dispersion", "A simple calculation of the spread (dispersion) a set of scores which is worked out by subtracting the lowest score from the highest score."],
+ ["HISTOGRAM", "Presentation of quantitative data", "A type of graph which shows frequency but, unlike a bar chart, the area of the bars (not just the height) represents frequency."],
+ ["NOMINAL", "Statistical testing: The sign test", "We need to convert the data to ___ data (a plus or a minus) by working out which participants produced a higher word count after the energy drink, and which produced a lower word count."],
+ ["INTERVAL", "Presentation of quantitative data", "On a histogram the x-axis is made up of equal-sized ___s, e.g. maths test scores of 0–9, 10–19, 20–29."],
+ ["SIGNIFICANCE", "Statistical testing: The sign test", "The accepted level of probability (level of ___) in psychology is 0.05 (which is 5% when written as a percentage)."],
+ ["PROBABILITY", "Statistical testing: The sign test", "The accepted level of ___ (level of significance) in psychology is 0.05 (which is 5% when written as a percentage)."],
+ ["NULL", "Statistical testing: The sign test", "This is the level at which a researcher decides that the findings are significant (meaningful) and will reject the ___ hypothesis."],
+ ["ECONOMY", "Peer review and psychological research and the economy", "The state of a country or region in terms of its production and consumption of goods and services."],
+ ["REPLICATION", "Types of experiment", "Quasi-experiments are often carried out under controlled conditions and therefore share some strengths of a lab experiment (e.g. ___)."],
+ ["RELIABILITY", "Observational design", "Then data from different observers is compared to check for consistency i.e. ___, and this is called inter-observer ___."],
+ ["VALIDITY", "Types of experiment", "This means that their behaviour cannot always be generalised beyond the research setting (low external ___)."],
+ ["ANONYMITY", "Ethical issues and ways of dealing with them", "However it is more usual to simply record no personal details, i.e. maintain ___."],
+ ["LIKERT", "Self-report design", "A ___ scale is one in which the respondent indicates their agreement (or otherwise) with a statement using a scale of usually five points."],
+ ["ACQUIESCENCE", "Self-report techniques", "___ bias (or 'yea-saying') is the tendency to agree with items on a questionnaire regardless of the content of the question."],
+ ["SKEW", "Presentation of quantitative data", "Negative ___: A type of frequency distribution in which the long tail is on the negative side of the peak and most of the distribution is concentrated on the right."],
+ ["MEAN", "Measures of central tendency and dispersion", "The arithmetic average calculated by adding up all the values in a set of data and dividing by the number of values."],
+ ["PLACEBO", "Pilot studies (and more)", "Treatment may be administered to participants by someone who does not know which drugs are real and which are ___ ('fake' drugs)."],
+ ["SINGLE", "Observational design", "___-blind procedure: details such as the condition a participant is in are kept from them, to control for demand characteristics."],
+ ["DOUBLE", "Pilot studies (and more)", "In a ___-blind procedure neither the participants nor the person who conducts the study is aware of the aims of the investigation."],
+ ["CRITICAL", "Statistical testing: The sign test", "For the sign test, the calculated value has to be equal to or lower than the ___ value for the result to be significant."],
+ ["TAILED", "Experimental method", "Sometimes the terms 'two-___' and 'one-___' are used when describing a hypothesis instead of 'non-directional' and 'directional'."]
+],
+iad: [
+ ["ANDROCENTRISM", "Gender bias", "The literal meaning is 'centred around men/males'. Concerns explanations that are based on the behaviour of boys/men."],
+ ["ALPHA", "Gender bias", "___ bias: Research focusing on differences between men and women. It therefore tends to present a view that exaggerates these differences."],
+ ["BETA", "Gender bias", "___ bias: Research that focuses on similarities between men and women, and therefore tends to present a view that ignores or minimises differences."],
+ ["UNIVERSALITY", "Gender bias", "Any underlying characteristic of human beings that is capable of being applied to all, despite differences of experience and upbringing."],
+ ["ETHNOCENTRISM", "Cultural bias", "Judging other cultures by the standards and values of one's own culture. In its extreme form it is the belief in the superiority of one's own culture which may lead to prejudice and discrimination towards other cultures."],
+ ["RELATIVISM", "Cultural bias", "Cultural ___: The idea that norms and values, as well as ethics and moral standards, can only be meaningful and understood within specific social and cultural contexts."],
+ ["IMPOSED", "Cultural bias", "Brislin (1976) cites intelligence tests as an illustration of ethnocentrism and ___ etic."],
+ ["DETERMINISM", "Free will and determinism", "The view that an individual's behaviour is shaped or caused by internal or external forces rather than an individual's will to do something."],
+ ["PSYCHIC", "Free will and determinism", "___ determinism: The belief that behaviour is shaped or caused by unconscious psychodynamic conflicts that we cannot control."],
+ ["HEREDITY", "The nature–nurture debate", "The genetic transmission of both mental and physical characteristics from one generation to another."],
+ ["ENVIRONMENT", "The nature–nurture debate", "Any influence on human behaviour that is non-genetic. This may range from prenatal influences in the womb through to cultural influences at a societal level."],
+ ["NATURE", "The nature–nurture debate", "The ___–nurture debate: Concerned with the extent to which aspects of development/behaviour are a product of inherited or environmental factors."],
+ ["NURTURE", "The nature–nurture debate", "The nature–___ debate: Concerned with the extent to which aspects of development/behaviour are a product of inherited or environmental factors."],
+ ["EPIGENETICS", "The nature–nurture debate", "___ therefore introduces a third element into the nature–nurture debate – the life experience of previous generations."],
+ ["HERITABILITY", "The nature–nurture debate", "The general figure for ___ in IQ is about 0.5 across multiple studies in varying populations (Plomin 1994)."],
+ ["INTERACTIONIST", "The nature–nurture debate", "___ approach: A way to explain the development of behaviour in terms of a range of factors, including both biological and psychological ones."],
+ ["HOLISM", "Holism and reductionism", "An argument or theory which proposes that it only makes sense to study an indivisible system rather than its constituent parts (which is the reductionist approach)."],
+ ["REDUCTIONISM", "Holism and reductionism", "The belief that human behaviour is best understood by studying the constituent parts. A hierarchy of sciences, from top to bottom: Sociology, Psychology, Biology, Chemistry, Physics."],
+ ["IDIOGRAPHIC", "Idiographic and nomothetic approaches", "___ approach: Derived from the Greek 'idios' meaning 'private' or 'personal'. An approach to research that focuses more on the individual case as a means of understanding behaviour, rather than formulating general laws of behaviour (the nomothetic approach)."],
+ ["NOMOTHETIC", "Idiographic and nomothetic approaches", "___ approach: Derived from the Greek 'nomos' meaning 'law'. The ___ approach aims to study human behaviour through the development of general principles and universal laws."],
+ ["SENSITIVITY", "Social sensitivity in psychological research", "Social ___: Studies in which there are potential consequences or implications, either directly for the participants in the research or for the class of individuals represented by the research (Sieber and Stanley 1988)."],
+ ["REFLEXIVITY", "Gender bias", "That said, many modern researchers now recognise the effect their own values and assumptions have on the nature of their work (known as ___)."],
+ ["EMPIRICISTS", "The nature–nurture debate", "___, including the philosopher John Locke (1632–1704), argued that the mind is a blank slate at birth (in Latin, tabula rasa), which is then shaped by the environment."],
+ ["NATIVISTS", "The nature–nurture debate", "Early ___, such as René Descartes (1596–1650), argued that all human characteristics are innate."],
+ ["CONCORDANCE", "The nature–nurture debate", "The degree to which two people are similar on a particular trait can be represented by a correlation coefficient and this is called ___."],
+ ["SIEBER", "Social sensitivity in psychological research", "___ and Stanley warn that the way in which research questions are phrased and investigated may influence the way in which findings are interpreted."],
+ ["TRIANGULATION", "Idiographic and nomothetic approaches", "For example, ___ is used whereby findings from a range of studies using different qualitative methods are compared as a way of increasing their validity."],
+ ["PLOMIN", "The nature–nurture debate", "The general figure for heritability in IQ is about 0.5 across multiple studies in varying populations (___ 1994)."],
+ ["BEFRIEND", "Gender bias", "This reduces the fight or flight response and enhances a preference for 'tend and ___' – an evolved response for looking after others."],
+ ["HARD", "Free will and determinism", "___ determinism (fatalism): all behaviour has a cause, so free will is an illusion."],
+ ["SOFT", "Free will and determinism", "___ determinism: behaviour may be predictable, but there is room for personal choice from a limited range of possibilities."]
+],
+rel: [
+ ["DISCLOSURE", "Factors affecting attraction: Self-disclosure", "Self-___: Revealing personal information about yourself. Romantic partners reveal more about their true selves as their relationship develops."],
+ ["ATTRACTIVENESS", "Factors affecting attraction: Physical attractiveness", "Physical ___: An important factor in the formation of romantic relationships. The term usually applies specifically to how appealing we find a person's face."],
+ ["MATCHING", "Factors affecting attraction: Physical attractiveness", "___ hypothesis: The belief that we do not select the most attractive person as a prospective partner but, instead, are attracted to a person who approximately 'matches' us in physical (i.e. facial) attractiveness."],
+ ["WALSTER", "Theories of romantic relationships: Equity theory", "According to Elaine ___ and her colleagues (1978), what matters most with equity is that both partners' level of profit (rewards minus costs) is roughly the same."],
+ ["FILTER", "Factors affecting attraction: Filter theory", "___ theory: An explanation of relationship formation. It states that a series of different factors progressively reduces the range of available romantic partners to a much smaller pool of possibilities."],
+ ["DEMOGRAPHY", "Factors affecting attraction: Filter theory", "Social ___: Demographics are features that describe populations, social demographics focus on geographical location and social class."],
+ ["SIMILARITY", "Factors affecting attraction: Filter theory", "___ in attitudes: We are attracted to partners who share our basic values in the earlier stages of a relationship, and tend to discount available individuals who differ markedly from us in their attitudes."],
+ ["COMPLEMENTARITY", "Factors affecting attraction: Filter theory", "Similarity becomes less important as a relationship develops, and is replaced by a need for your partner to balance your traits with opposite ones of their own."],
+ ["KERCKHOFF", "Factors affecting attraction: Filter theory", "Alan ___ and Keith Davis (1962) compared the attitudes and personalities of student couples in short-term (defined as less than 18 months) and long-term relationships."],
+ ["EXCHANGE", "Theories of romantic relationships: Social exchange theory", "Social ___ theory: A theory of how relationships form and develop. It assumes that romantic partners act out of self-interest in exchanging rewards and costs."],
+ ["EQUITY", "Theories of romantic relationships: Equity theory", "___ theory: An economic theory of how relationships develop. As such, it acknowledges the impact of rewards and costs on relationship satisfaction, but criticises social exchange theory for ignoring the central role of ___ – the perception that the distribution of rewards and costs in the relationship is fair."],
+ ["REWARDS", "Theories of romantic relationships: Equity theory", "They may revise their perceptions of ___ and costs so that the relationship feels more equitable to them, even if nothing actually changes."],
+ ["COSTS", "Theories of romantic relationships: Equity theory", "Social exchange theory: partners exchange rewards and ___. A relationship is maintained when rewards exceed ___."],
+ ["INVESTMENT", "Theories of romantic relationships: Rusbult's investment model", "The resources associated with a romantic relationship which partners would lose if their relationship were to end."],
+ ["SATISFACTION", "Theories of romantic relationships: Rusbult's investment model", "The extent to which romantic partners feel the rewards of a relationship exceed the costs."],
+ ["COMMITMENT", "Theories of romantic relationships: Rusbult's investment model", "(in the context of relationships) A romantic partner's intention or desire to continue a relationship, reflecting a belief that the relationship has a viable long-term future."],
+ ["ALTERNATIVES", "Theories of romantic relationships: Rusbult's investment model", "Comparison with ___: A judgement that partners make concerning whether a relationship with a different partner would bring more rewards and fewer costs."],
+ ["RUSBULT", "Theories of romantic relationships: Rusbult's investment model", "___ et al. argued that commitment is the main psychological factor that causes people to stay in romantic relationships, with satisfaction a contributory factor."],
+ ["DUCK", "Theories of romantic relationships: Social exchange theory", "___'s phase model of relationship breakdown: intra-psychic, dyadic, social and grave dressing phases."],
+ ["DYADIC", "Theories of romantic relationships: Duck's phase model", "The focus of the ___ phase is on interpersonal processes between the two partners."],
+ ["GRAVE", "Theories of romantic relationships: Duck's phase model", "___ dressing phase: the final phase of Duck's model, creating a personal story about the breakdown you can live with."],
+ ["GATING", "Online relationships", "Absence of ___: Face-to-face (FtF) relationships often fail to form because of obstacles such as physical unattractiveness."],
+ ["DECEPTION", "Online relationships", "Intentionally, knowingly, or purposefully misleading another person. For example, people might use ___ in relationships (especially online relationships) to increase their chances of success."],
+ ["PARASOCIAL", "Parasocial relationships", "Levels of ___ relationships: A three-step description of one-sided relationships in terms of increasing strength from entertainment-social to intense-personal to borderline-pathological."],
+ ["ABSORPTION", "Parasocial relationships", "___ addiction model: Explains parasocial relationships as total preoccupation with a celebrity's life, plus an addictive striving after a stronger involvement."],
+ ["CELEBRITY", "Parasocial relationships", "Intense-personal – this is an intermediate level which reflects a greater personal involvement in a parasocial relationship with a ___."],
+ ["BORDERLINE", "Parasocial relationships", "___-pathological – this is the strongest level of celebrity worship, featuring uncontrollable fantasies and extreme behaviours."],
+ ["PATHOLOGICAL", "Parasocial relationships", "Borderline-___ – this is the strongest level of celebrity worship, featuring uncontrollable fantasies and extreme behaviours."],
+ ["ENTERTAINMENT", "Parasocial relationships", "At this level celebrities are viewed as sources of ___ and fuel for social interaction."],
+ ["DEINDIVIDUATION", "Online relationships", "This lack of non-verbal cues reduces a person's sense of individual identity in online relationships (i.e. creates ___), which in turn leads to disinhibition."],
+ ["FEINGOLD", "Factors affecting attraction: Physical attractiveness", "In fact, Alan ___ (1988) carried out a meta-analysis of 17 studies and found a significant correlation in ratings of physical attractiveness between romantic partners."],
+ ["KELLEY", "Theories of romantic relationships: Social exchange theory", "Most importantly, Thibault and ___ say we try to minimise losses and maximise gains (the minimax principle)."],
+ ["GILES", "Parasocial relationships", "David ___ (2002) found that parasocial relationships were a fruitful source of gossip in offices."],
+ ["MCCUTCHEON", "Parasocial relationships", "___ (2002) suggests that parasocial relationships can make up for personal deficiences that people have in their own lives."],
+ ["ALTMAN", "Factors affecting attraction: Self-disclosure", "Self-disclosure is a major concept within Irwin ___ and Dalmas Taylor's (1973) social penetration theory of how relationships develop."],
+ ["TAYLOR", "Factors affecting attraction: Self-disclosure", "Self-disclosure is a major concept within Irwin Altman and Dalmas ___'s (1973) social penetration theory of how relationships develop."],
+ ["PENETRATION", "Factors affecting attraction: Self-disclosure", "Self-disclosure is a major concept within Irwin Altman and Dalmas Taylor's (1973) social ___ theory of how relationships develop."],
+ ["BREADTH", "Factors affecting attraction: Self-disclosure", "According to Altman and Taylor, self-disclosure has two elements – ___ and depth."],
+ ["DEPTH", "Factors affecting attraction: Filter theory", "According to Altman and Taylor, self-disclosure has two elements: breadth and ___."]
+],
+sch: [
+ ["SCHIZOPHRENIA", "Diagnosis of schizophrenia", "A severe mental health condition where contact with reality and insight are impaired, an example of psychosis."],
+ ["HALLUCINATIONS", "Diagnosis of schizophrenia", "A positive symptom of schizophrenia. ___ are sensory experiences that have either no basis in reality or are distorted perceptions of things that are there."],
+ ["DELUSIONS", "Diagnosis of schizophrenia", "A positive symptom of schizophrenia. ___ are beliefs that have no basis in reality, for example, a person believes that they are someone else or that they are the victim of a conspiracy."],
+ ["AVOLITION", "Diagnosis of schizophrenia", "A negative symptom of schizophrenia. It involves loss of motivation to carry out tasks which results in lowered activity levels."],
+ ["DOPAMINE", "Biological explanations for schizophrenia", "An unusual neurotransmitter because it can have excitatory or inhibitory effects on the postsynaptic neuron."],
+ ["GOTTESMAN", "Biological explanations for schizophrenia", "Researcher (1991) whose family studies showed that risk of schizophrenia increases with genetic similarity to a relative with schizophrenia."],
+ ["CONCORDANCE", "Biological explanations for schizophrenia", "A twin study (Hilker et al. 2018) showed a ___ rate of 33% for identical twins and 7% for non-identical twins."],
+ ["POLYGENIC", "Biological explanations for schizophrenia", "However, it appears that a number of different genes are involved, i.e. schizophrenia is ___."],
+ ["CLOZAPINE", "Biological therapies for schizophrenia", "Atypical antipsychotic that binds to DA receptors like chlorpromazine, but also acts on serotonin and glutamate receptors."],
+ ["RISPERIDONE", "Biological therapies for schizophrenia", "___ binds more strongly to DA receptors than clozapine and is therefore effective in much smaller doses than most antipsychotics."],
+ ["CHLORPROMAZINE", "Biological therapies for schizophrenia", "Typical antipsychotics have been around since the 1950s and include ___ which can be taken as tablets, syrup or by injection."],
+ ["ANTAGONISTS", "Biological therapies for schizophrenia", "Chlorpromazine acts as a dopamine ___, i.e. it acts against dopamine, in this case by blocking dopamine receptors at the postsynaptic neuron."],
+ ["ANTIPSYCHOTICS", "Biological therapies for schizophrenia", "Drugs used to reduce the intensity of symptoms, in particular the positive symptoms, of psychotic conditions like schizophrenia."],
+ ["TYPICAL", "Biological therapies for schizophrenia", "___ antipsychotics: The first generation of drugs for schizophrenia and other psychotic conditions, having been used since the 1950s."],
+ ["ATYPICAL", "Biological therapies for schizophrenia", "___ antipsychotics: Drugs for schizophrenia (a psychotic condition) developed after typical antipsychotics. They typically target a range of neurotransmitters such as dopamine and serotonin."],
+ ["DIATHESIS", "The interactionist approach to schizophrenia", "___-stress model: An interactionist approach to explaining behaviour. For example schizophrenia is explained as the result of both an underlying vulnerability (___) and a precipitating factor (stressor), both of which are necessary for the onset of schizophrenia."],
+ ["INTERACTIONIST", "The interactionist approach to schizophrenia", "___ approach: A way to explain the development of behaviour in terms of a range of factors, including both biological and psychological ones."],
+ ["EXPRESSED", "Psychological explanations for schizophrenia", "___ emotion (or EE) is the level of emotion, in particular negative emotion, ___ towards a person with schizophrenia by their carers who are often family members."],
+ ["BATESON", "Psychological explanations for schizophrenia", "Gregory ___ et al. (1956) emphasised the role of communication style within a family: the double bind theory."],
+ ["RELIABILITY", "Diagnosis of schizophrenia", "One study reported excellent ___ for the diagnosis of schizophrenia in 180 individuals using the DSM-5."],
+ ["VALIDITY", "Diagnosis of schizophrenia", "Like co-morbidity, symptom overlap calls into question the ___ and value of a diagnosis of schizophrenia."],
+ ["PSYCHOSIS", "Biological therapies for schizophrenia", "A person with ___ experiences some loss of contact with reality, for example through hallucinations or delusions."],
+ ["MEEHL", "The interactionist approach to schizophrenia", "In the original diathesis-stress model (___ 1962), diathesis (vulnerability) was entirely genetic, the result of a single 'schizogene'."],
+ ["TIENARI", "Biological explanations for schizophrenia", "Pekka ___ et al. (2004) followed 19,000 Finnish adoptees to study a genetic diathesis plus a stressor (dysfunctional parenting)."],
+ ["STROOP", "Psychological explanations for schizophrenia", "Tasks included the ___ task, in which participants have to name the font-colours of colour-words, so have to suppress the tendency to read the words aloud."],
+ ["SEEMAN", "Biological explanations for schizophrenia", "Researcher (1987): antipsychotics, which reduce DA, caused symptoms similar to Parkinson's disease, supporting the dopamine hypothesis."],
+ ["TARDIVE", "Biological therapies for schizophrenia", "Long-term use can result in ___ dyskinesia, which is caused by dopamine (DA) supersensitivity and symptoms include involuntary facial movements such as grimacing, blinking and lip-smacking."],
+ ["DYSKINESIA", "Biological therapies for schizophrenia", "Long-term use can result in tardive ___, which is caused by dopamine (DA) supersensitivity and symptoms include involuntary facial movements such as grimacing, blinking and lip-smacking."],
+ ["OVERLAP", "Diagnosis of schizophrenia", "Symptom ___: Occurs when two or more conditions share symptoms. This calls into question the validity of classifying the two conditions separately."],
+ ["SPEECH", "Diagnosis of schizophrenia", "___ poverty: A negative symptom of schizophrenia. It involves reduced frequency and quality of ___."],
+ ["CULTURE", "Diagnosis of schizophrenia", "___ bias: A tendency to interpret all phenomena through the 'lens' of one's own ___, ignoring the effects that cultural differences might have on behaviour."],
+ ["GLUTAMATE", "Biological therapies for schizophrenia", "Clozapine binds to DA receptors in the same way that chlorpromazine does, but in addition it acts on serotonin and ___ receptors."],
+ ["PREFRONTAL", "Biological explanations for schizophrenia", "Low DA in the ___ cortex (responsible for thinking) could explain cognitive problems, i.e. negative symptoms."],
+ ["STRIATUM", "Psychological explanations for schizophrenia", "Reduced thought processing in the ventral ___ is associated with negative symptoms, whilst reduced processing of information in the temporal and cingulate gyri is associated with hallucinations (Simon et al. 2015)."],
+ ["NEUROLEPTIC", "Biological therapies for schizophrenia", "The most serious side effect of antipsychotics (particularly typical antipsychotics) is ___ malignant syndrome (NMS)."],
+ ["SCHIZOGENE", "The interactionist approach to schizophrenia", "In the original diathesis-stress model (Meehl 1962), diathesis (vulnerability) was entirely genetic, the result of a single '___'."],
+ ["PLACEBO", "Biological therapies for schizophrenia", "Data from 13 trials with a total of 1121 participants showed that chlorpromazine was associated with better overall functioning and reduced symptom severity as compared to ___."],
+ ["POSITIVE", "Diagnosis of schizophrenia", "___ symptoms: atypical symptoms experienced in addition to common experiences, such as hallucinations and delusions."],
+ ["NEGATIVE", "Diagnosis of schizophrenia", "___ symptoms: atypical experiences that represent the loss of a common experience, such as loss of clear thinking or motivation."],
+ ["FAMILY", "Psychological therapies for schizophrenia", "___ therapy aims to reduce stress and the expression of negative emotion in families."],
+ ["DYSFUNCTION", "Psychological explanations for schizophrenia", "Family ___: poor family communication, cold parenting and high levels of expressed emotion."]
+],
+add: [
+ ["ADDICTION", "Introduction to studying addiction", "A condition in which an individual takes a substance or engages in a behaviour that is pleasurable but eventually the behaviour becomes compulsive with harmful consequences."],
+ ["DEPENDENCE", "Introduction to studying addiction", "Physical ___: A state of the body due to habitual substance abuse which results in withdrawal symptoms when use of the drug is reduced or stopped."],
+ ["TOLERANCE", "Introduction to studying addiction", "A reduction in response to a substance, so that an individual with an addiction needs more of the substance to get the same effect."],
+ ["WITHDRAWAL", "Introduction to studying addiction", "___ syndrome: A set of symptoms that develop when an individual with an addiction abstains from or reduces their substance abuse."],
+ ["NICOTINE", "Nicotine addiction: Brain neurochemistry", "But when the person does not use ___ for a prolonged period (e.g. when they are asleep at night), ___ disappears from their body."],
+ ["GAMBLING", "Gambling addiction: Cognitive theory", "For example, they expect that ___ will boost their positive moods (provide excitement) and reduce their negative moods (alleviate stress)."],
+ ["REINFORCEMENT", "Gambling addiction: Learning theory", "A consequence of behaviour that increases the likelihood of that behaviour being repeated."],
+ ["PARTIAL", "Gambling addiction: Learning theory", "___ reinforcement: A behaviour is reinforced only some of the time it occurs (e.g. every tenth time or at variable intervals)."],
+ ["REACTIVITY", "Nicotine addiction: Learning theory", "Cue ___: Describes a learned response that people acquire to specific cues (items or situations) that are associated with pleasure."],
+ ["AVERSION", "Reducing addiction: Behavioural interventions", "___ therapy: A behavioural treatment based on classical conditioning. A maladaptive behaviour is paired with an unpleasant stimulus such as a painful electric shock."],
+ ["SENSITISATION", "Reducing addiction: Behavioural interventions", "Covert ___: A form of aversion therapy based on classical conditioning. A client imagines an unpleasant stimulus and associates this with a maladaptive behaviour (in contrast with aversion therapy where the unpleasant stimulus is actually experienced)."],
+ ["PROCHASKA", "Prochaska's six-stage model of behaviour change", "___'s six-stage model: Explains the stages people go through to change their behaviour. It identifies six stages of change (and is sometimes referred to as the 'Stages of change' model), starting from not considering it at all to making permanent changes."],
+ ["CONTEMPLATION", "Prochaska's six-stage model of behaviour change", "Because people can remain in a chronic state of ___ for a long time, the most useful intervention would be to help the person finally see how the pros of overcoming addiction outweigh the cons."],
+ ["PREPARATION", "Prochaska's six-stage model of behaviour change", "Third stage of Prochaska's model: Precontemplation, Contemplation, ___, Action, Maintenance, Termination."],
+ ["ACTION", "Prochaska's six-stage model of behaviour change", "The ___ the person takes must substantially reduce their risk (e.g. giving up cigarettes altogether rather than just switching to low-tar versions)."],
+ ["MAINTENANCE", "Prochaska's six-stage model of behaviour change", "It may be that the most appropriate goal for many is to prolong ___ for as long as they can, accepting that relapse is inevitable but providing the person with the skills to work through the earlier stages of the process quickly."],
+ ["GRIFFITHS", "Gambling addiction: Cognitive theory", "Mark ___ (1994) investigated cognitive biases in gamblers, who were prone to an illusion of control."],
+ ["NALTREXONE", "Reducing addiction: Drug therapy", "There is ongoing research into possible candidates, the most promising being opioid antagonists such as ___ which is conventionally used to treat heroin addiction."],
+ ["METHADONE", "Reducing addiction: Drug therapy", "Agonists such as ___, used to treat heroin addiction, satisfy the craving for a state of euphoria."],
+ ["AGONIST", "Reducing addiction: Drug therapy", "___ stabilise the individual because they are used to control the withdrawal syndrome, allowing a gradual reduction in dose and symptoms."],
+ ["ANTAGONIST", "Reducing addiction: Drug therapy", "There is ongoing research into possible candidates, the most promising being opioid ___ such as naltrexone which is conventionally used to treat heroin addiction."],
+ ["PERSONALITY", "Risk factors in addiction", "Enduring characteristics or traits which influence an individual's behaviour, thoughts and feelings in differing situations."],
+ ["VULNERABILITY", "Risk factors in addiction", "Genetic ___: Any inherited predisposition that increases the risk of developing a condition."],
+ ["NEUROCHEMISTRY", "Nicotine addiction: Brain neurochemistry", "The term 'neuro' refers to the entire nervous system including the brain, so ___ is concerned with the chemicals that assist in the activity of transmission throughout the nervous system."],
+ ["ILLUSION", "Gambling addiction: Cognitive theory", "They were particularly prone to an ___ of control ('I'm going to bluff this machine')."],
+ ["RELAPSE", "Gambling addiction: Cognitive theory", "Cues associated with a substance (lighters, rituals, locations) make people highly sensitive to them. This is one reason why ___ is so common."],
+ ["FUNCTIONAL", "Reducing addiction: Cognitive behaviour therapy", "For example, the ___ analysis may reveal that a client lacks assertiveness to allow him or her to cope with situations that lead to alcohol use."],
+ ["DICKERSON", "Gambling addiction: Learning theory", "Mark ___ (1979) observed the behaviour of gamblers in two betting offices in Birmingham."],
+ ["SLOT", "Gambling addiction: Cognitive theory", "'This machine is just mean.' Frequent gamblers often think of ___ machines as if they have personalities – is this irrational?"],
+ ["COVERT", "Reducing addiction: Behavioural interventions", "___ sensitisation: A form of aversion therapy based on classical conditioning. A client imagines an unpleasant stimulus and associates this with a maladaptive behaviour (in contrast with aversion therapy where the unpleasant stimulus is actually experienced)."],
+ ["IMPULSIVITY", "Introduction to studying addiction", "Genes may determine the activity of neurotransmitter systems (e.g. dopamine, DA) in the brain, which in turn affect behaviours (such as ___) that predispose a person to dependence."],
+ ["DESENSITISATION", "Nicotine addiction: Brain neurochemistry", "But this means there is a constant cycle of daytime downregulation and night-time upregulation and this creates long-term ___ of nAChRs (i.e. dependence)."],
+ ["TERMINATION", "Prochaska's six-stage model of behaviour change", "Final stage of Prochaska's model: Precontemplation, Contemplation, Preparation, Action, Maintenance, ___."],
+ ["FIXED", "Gambling addiction: Learning theory", "___ reinforcement: rewards given after a set number of behaviours, e.g. every fifth behaviour."],
+ ["PEERS", "Risk factors in addiction", "As children get older, relationships with ___ become the most important risk factor for addiction, outstripping family influences."],
+ ["REPLACEMENT", "Reducing addiction: Drug therapy", "Nicotine ___ therapy (NRT) uses gum, inhalers or patches to deliver nicotine in a less harmful fashion."]
+]};
+const TOPIC_NAME = {si:"Social Influence", mem:"Memory", att:"Attachment", cpmh:"Clinical Psychology and Mental Health", app:"Approaches", bio:"Biopsychology", rm:"Research Methods", iad:"Issues and Debates", rel:"Relationships", sch:"Schizophrenia", add:"Addiction", mix:"Mixed (all topics)"};
+const MAXG = 6;
+
+// ---------- storage (safe when opened from a file) ----------
+const store = {
+  get(k,d){try{const v=localStorage.getItem("kc13_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("kc13_"+k,JSON.stringify(v))}catch(e){}}
+};
+
+// ---------- state ----------
+let topic="mix", mode="daily", hard=store.get("hard",false);
+let target=null, guesses=[], cur="", revealed=new Set(), over=false, keyState={};
+let practiceBag={};
+let stats=store.get("stats",{played:0,won:0,points:0,streak:0,best:0});
+
+function pool(t){ if(t==="mix") return Object.keys(WORDS).flatMap(k=>WORDS[k].map(w=>w.concat(k))); return WORDS[t].map(w=>w.concat(t)); }
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0;}
+function pickDaily(){const p=pool(topic);return p[hash(todayKey()+"|"+topic)%p.length];}
+function pickPractice(){
+  const p=pool(topic);
+  if(!practiceBag[topic]||!practiceBag[topic].length){practiceBag[topic]=p.map((_,i)=>i).sort(()=>Math.random()-.5);}
+  return p[practiceBag[topic].pop()];
+}
+
+// ---------- scoring ----------
+function score(guess, ans){
+  const res=Array(ans.length).fill("miss"), counts={};
+  for(let i=0;i<ans.length;i++){ if(guess[i]===ans[i]) res[i]="hit"; else counts[ans[i]]=(counts[ans[i]]||0)+1; }
+  for(let i=0;i<ans.length;i++){ if(res[i]!=="hit" && counts[guess[i]]>0){res[i]="near";counts[guess[i]]--;} }
+  return res;
+}
+const RANK={miss:1,near:2,hit:3};
+
+// ---------- rendering ----------
+const $=id=>document.getElementById(id);
+function tileSize(){const n=target[0].length, avail=Math.min(window.innerWidth,760)-28; return Math.max(18,Math.min(54,Math.floor((avail-(n-1)*4)/n)));}
+function renderBoard(){
+  const b=$("board"); b.style.setProperty("--ts",tileSize()+"px"); b.innerHTML="";
+  const ans=target[0];
+  for(let r=0;r<MAXG;r++){
+    const row=document.createElement("div"); row.className="row"; row.id="row"+r;
+    let txt="", res=null;
+    if(r<guesses.length){txt=guesses[r];res=score(txt,ans);}
+    else if(r===guesses.length && !over){txt=cur;}
+    for(let i=0;i<ans.length;i++){
+      const t=document.createElement("div"); t.className="tile";
+      let ch=txt[i]||"";
+      if(!res && r===guesses.length && !over && !ch && revealed.has(i)){ch=ans[i];t.classList.add("given");t.style.opacity=".55";}
+      t.textContent=ch;
+      if(res) t.classList.add(res[i]); else if(txt[i]) t.classList.add("filled");
+      row.appendChild(t);
+    }
+    b.appendChild(row);
+  }
+}
+function renderClue(){
+  const [ans,lesson,clue,top]=target;
+  $("lessonBadge").textContent=(topic==="mix"?TOPIC_NAME[top]+" · ":"")+lesson;
+  $("lenInfo").textContent=ans.length+" letters · "+(mode==="daily"?"Daily word "+todayKey():"Practice");
+  const showClue = !hard || guesses.length>=2 || over;
+  const cbx=$("clueBox");
+  if(showClue){ cbx.innerHTML="<b>Clue:</b> "+esc(clue.replace(/___/g,"_".repeat(3))); }
+  else { cbx.innerHTML="<b>Clue:</b> <i>hidden until you have made 2 guesses (hard mode).</i>"; }
+  if(!over){
+    const canReveal = revealed.size < Math.max(0,Math.floor(ans.length/3));
+    const btn=document.createElement("div"); btn.className="btns";
+    btn.innerHTML='<button class="cluebtn" id="revealBtn"'+(canReveal?'':' disabled style="opacity:.5;cursor:default"')+'>Reveal a letter (−1 point)</button>';
+    cbx.appendChild(btn);
+    if(canReveal) $("revealBtn").onclick=revealLetter;
+  }
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const ROWS=["QWERTYUIOP","ASDFGHJKL","+ZXCVBNM-"];
+function renderKbd(){
+  const k=$("kbd"); k.innerHTML="";
+  for(const r of ROWS){
+    const row=document.createElement("div"); row.className="krow";
+    for(const c of r){
+      const b=document.createElement("button"); b.className="key";
+      if(c==="+"){b.textContent="ENTER";b.classList.add("wide");b.onclick=()=>press("ENTER");}
+      else if(c==="-"){b.textContent="⌫ DEL";b.classList.add("wide");b.setAttribute("aria-label","Delete");b.onclick=()=>press("BACK");}
+      else{b.textContent=c;if(keyState[c])b.classList.add(keyState[c]);b.onclick=()=>press(c);}
+      row.appendChild(b);
+    }
+    k.appendChild(row);
+  }
+}
+function renderScore(){
+  $("scoreBox").innerHTML=`<span>Played <b>${stats.played}</b></span><span>Cracked <b>${stats.won}</b></span><span>Points <b>${stats.points}</b></span><span>Streak <b>${stats.streak}</b></span><span>Best streak <b>${stats.best}</b></span>`;
+}
+function renderAll(){renderClue();renderBoard();renderKbd();renderScore();}
+function flash(m,ms){$("msg").textContent=m; clearTimeout(flash.t); if(ms) flash.t=setTimeout(()=>{$("msg").textContent=""},ms);}
+
+// ---------- game flow ----------
+function newGame(){
+  over=false; guesses=[]; cur=""; revealed=new Set(); keyState={}; $("result").classList.add("hidden"); flash("");
+  target = mode==="daily" ? pickDaily() : pickPractice();
+  if(mode==="daily"){
+    const saved=store.get("daily_"+todayKey()+"_"+topic,null);
+    if(saved && saved.ans===target[0]){guesses=saved.guesses;revealed=new Set(saved.revealed||[]);
+      for(const g of guesses) updateKeys(g); if(saved.over){over=true;renderAll();showResult(saved.won,true);return;}}
+  }
+  renderAll();
+}
+function saveDaily(won){ if(mode!=="daily")return; store.set("daily_"+todayKey()+"_"+topic,{ans:target[0],guesses,revealed:[...revealed],over,won}); }
+function updateKeys(g){const res=score(g,target[0]);for(let i=0;i<g.length;i++){const c=g[i];if(!keyState[c]||RANK[res[i]]>RANK[keyState[c]])keyState[c]=res[i];}}
+function revealLetter(){
+  if(over)return; const ans=target[0];
+  const known=new Set(); for(const g of guesses) for(let i=0;i<ans.length;i++) if(g[i]===ans[i]) known.add(i);
+  const opts=[...Array(ans.length).keys()].filter(i=>!known.has(i)&&!revealed.has(i));
+  if(!opts.length){flash("You already have every letter placed!",2000);return;}
+  const i=opts[Math.floor(Math.random()*opts.length)]; revealed.add(i);
+  flash(`Letter ${i+1} is ${ans[i]}`,2500); saveDaily(false); renderAll();
+}
+function press(k){
+  if(over)return; const ans=target[0];
+  if(k==="ENTER"){
+    if(cur.length<ans.length){shake();flash(`Fill all ${ans.length} letters first`,1600);return;}
+    guesses.push(cur); updateKeys(cur);
+    const won = cur===ans; cur="";
+    if(won||guesses.length>=MAXG){over=true;finish(won);}
+    else { saveDaily(false); renderAll(); if(hard&&guesses.length===2) flash("Clue unlocked!",1800); }
+    return;
+  }
+  if(k==="BACK"){cur=cur.slice(0,-1);renderBoard();return;}
+  if(/^[A-Z]$/.test(k) && cur.length<ans.length){cur+=k;renderBoard();}
+}
+function shake(){const r=$("row"+guesses.length); if(r){r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake");}}
+function finish(won){
+  const pts = won ? Math.max(1, MAXG+1-guesses.length - revealed.size) : 0;
+  stats.played++; if(won){stats.won++;stats.points+=pts;stats.streak++;stats.best=Math.max(stats.best,stats.streak);} else stats.streak=0;
+  store.set("stats",stats); saveDaily(won); renderAll(); showResult(won,false,pts);
+}
+function showResult(won,fromSave,pts){
+  const [ans,lesson,clue]=target;
+  if(pts===undefined) pts = won ? Math.max(1, MAXG+1-guesses.length - revealed.size) : 0;
+  const head = won ? ["Cracked it!","Brilliant!","Great work!","Nice one!","Got there!","Phew, just in time!"][guesses.length-1] : "Not this time";
+  const r=$("result"); r.classList.remove("hidden");
+  r.innerHTML=`<h2>${head}</h2>
+   <div class="answer">${ans}</div>
+   <div class="small">${esc(lesson)}${won?` · ${guesses.length}/${MAXG} guesses · ${pts} point${pts===1?"":"s"}`:""}${revealed.size?` · ${revealed.size} letter${revealed.size>1?"s":""} revealed`:""}</div>
+   <p style="margin:6px 0 0">${esc(clue.replace(/___/g,ans.charAt(0)+ans.slice(1).toLowerCase()))}</p>
+   <div class="btns">${mode==="practice"?'<button class="btn" id="nextBtn">Next word</button>':'<button class="btn" id="practiceBtn">Keep going in Practice</button>'}<button class="btn alt" id="copyBtn">Copy my result</button></div>`;
+  if($("nextBtn")) $("nextBtn").onclick=newGame;
+  if($("practiceBtn")) $("practiceBtn").onclick=()=>{setSeg("modeSeg","practice");mode="practice";newGame();};
+  $("copyBtn").onclick=copyResult;
+  if(!fromSave) flash("");
+  else flash("You've done today's "+TOPIC_NAME[topic]+" word. Come back tomorrow, or try Practice.");
+}
+function copyResult(){
+  const ans=target[0], won=guesses[guesses.length-1]===ans;
+  const em={hit:"🔵",near:"🟨",miss:"⬜"};
+  const lines=guesses.map(g=>score(g,ans).map(x=>em[x]).join(""));
+  const txt=`Keyword Crack · ${TOPIC_NAME[topic]} · ${mode==="daily"?todayKey():"Practice"}\n${won?guesses.length:"X"}/${MAXG}${revealed.size?" (+"+revealed.size+" reveal)":""}\n`+lines.join("\n");
+  const ok=()=>flash("Result copied. Paste it anywhere!",2000);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));} else fallbackCopy(txt,ok);
+}
+function fallbackCopy(t,ok){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){flash("Couldn't copy on this browser.",2000);}a.remove();}
+
+// ---------- controls ----------
+function setSeg(id,v){for(const b of $(id).querySelectorAll("button")) b.classList.toggle("on",b.dataset.v===v);}
+$("topicSeg").onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;topic=v;setSeg("topicSeg",v);newGame();e.target.blur();};
+$("modeSeg").onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;mode=v;setSeg("modeSeg",v);newGame();e.target.blur();};
+$("hard").checked=hard;
+$("hard").onchange=e=>{hard=e.target.checked;store.set("hard",hard);renderClue();e.target.blur();};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if($("help").style.display==="flex"){if(e.key==="Escape"||e.key==="Enter"){closeHelp();e.preventDefault();}return;}
+  if(e.key==="Enter"){press("ENTER");e.preventDefault();}
+  else if(e.key==="Backspace"){press("BACK");e.preventDefault();}
+  else if(/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+});
+function openHelp(){$("help").style.display="flex";}
+function closeHelp(){$("help").style.display="none";store.set("seenHelp",true);}
+$("helpBtn").onclick=openHelp; $("helpClose").onclick=closeHelp;
+$("help").onclick=e=>{if(e.target.id==="help")closeHelp();};
+window.addEventListener("resize",()=>{if(target)renderBoard();});
+
+newGame();
+if(!store.get("seenHelp",false)) openHelp();
+</script>
+</body>
+</html>

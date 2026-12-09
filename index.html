@@ -484,6 +484,7 @@ function parse(){
   if(p[0]==='account') return {view:'account'};
   if(p[0]==='glossary') return {view:'glossary'};
   if(p[0]==='resources') return {view:'resources'};
+  if(p[0]==='games') return {view:'games'};
   if(p[0]==='search') return {view:'search',q:p.slice(1).join('/')};
   return {view:'home'};
 }
@@ -491,7 +492,7 @@ function render(){
   cur=parse();
   drawSide();
   main.replaceChildren();
-  ({home:homeV,topic:topicV,progress:progressV,account:accountV,glossary:glossaryV,resources:resourcesV,search:searchV})[cur.view]();
+  ({home:homeV,topic:topicV,progress:progressV,account:accountV,glossary:glossaryV,resources:resourcesV,games:gamesV,search:searchV})[cur.view]();
   if(cur.view!=='search'){ const h1=$('h1',main); if(h1){h1.setAttribute('tabindex','-1'); h1.focus({preventScroll:true});} window.scrollTo(0,0); }
   side.classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false');
 }
@@ -506,6 +507,7 @@ function drawSide(){
       h('li',null,h('a',{href:'#/progress','aria-current':cur.view==='progress'?'page':null},'My progress')),
       h('li',null,h('a',{href:'#/account','aria-current':cur.view==='account'?'page':null,class:'acctlink'},h('span',null,'Save my progress'),h('small',{class:'acctline','data-state':ACC.key?ACC.status:'off'},ACC.key?acctText():'Saved on this device only'))),
       h('li',null,h('a',{href:'#/glossary','aria-current':cur.view==='glossary'?'page':null},'Glossary')),
+      h('li',null,h('a',{href:'#/games','aria-current':cur.view==='games'?'page':null},'Revision games')),
       h('li',null,h('a',{href:'#/resources','aria-current':cur.view==='resources'?'page':null},'Other useful resources'))),
     YEARS.map(y=>[h('h2',null,y.name),h('ul',null,y.items.map(([id,name])=>
       TOPICS[id]? h('li',null,h('a',{href:`#/t/${id}/${lastTab(id)}`,'aria-current':(cur.view==='topic'&&cur.tid===id)?'page':null},(()=>{const r=topicRag(TOPICS[id]);return [h('span',{class:'rag '+r.c,'aria-hidden':'true'}),h('span',{class:'sr'},r.word+': ')];})(),name))
@@ -544,7 +546,7 @@ function homeV(){
     YEARS.map(y=>[h('h2',null,y.name),h('div',{class:'grid'},y.items.map(([id,name])=>
       TOPICS[id]? h('a',{class:'tcard ready',href:`#/t/${id}/${lastTab(id)}`},h('b',null,(()=>{const r=topicRag(TOPICS[id]);return [h('span',{class:'rag '+r.c,'aria-hidden':'true'}),h('span',{class:'sr'},r.word+': ')];})(),name),h('span',{class:'muted'},`${TOPICS[id].units.length} ${TOPICS[id].fmt==='deck'?'lessons':'sections'}, ${TOPICS[id].quiz.length} quiz questions`))
                : h('div',{class:'tcard'},h('b',null,name),h('span',{class:'muted'},'Coming soon'))))]),
-    h('div',{class:'btns'},h('a',{class:'btn alt',href:'#/progress'},'See my progress')));
+    h('div',{class:'btns'},h('a',{class:'btn alt',href:'#/progress'},'See my progress'),h('a',{class:'btn alt',href:'#/games'},'Revision games')));
 }
 
 /* ================= topic shell ================= */
@@ -928,6 +930,21 @@ function glossaryV(){
   }
   add(main,h('h1',null,'Glossary'),h('p',null,'Where a term is defined more than once, each wording is shown with the place it comes from.'),h('div',{class:'ctrl'},filt),count,list);
   draw();
+}
+
+/* ================= revision games (standalone files in /games) ================= */
+const GAMES=[
+ {year:'Year 12',note:'Memory, Social Influence and Approaches. Pick one topic or mix all three.',dir:'year12'},
+ {year:'Year 13',note:'The whole course: all Year 12 topics plus Issues and Debates, Relationships, Schizophrenia and Addiction. Pick one topic or mix them.',dir:'year13'}];
+const GAME_LIST=[
+ ['crossword','Crosswords','Fill the grid from clues on each topic. You can also print a puzzle.'],
+ ['rare-recall','Rare Recall','Name a correct answer to each prompt. The rarer your answer, the more points you score.'],
+ ['keyword-crack','Keyword Crack','Guess the key term from its clue in six tries. Coloured circles show which letters are right.'],
+ ['common-threads','Common Threads','Sort sixteen terms into four groups that share something in common.']];
+function gamesV(){
+  add(main,h('h1',null,'Revision games'),h('p',null,'Each game opens on its own page. Use your browser\'s back button to come back to the hub. Games that keep scores save them in this browser only, not to your hub account.'));
+  GAMES.forEach(g=>add(main,h('h2',null,g.year),h('p',{class:'muted'},g.note),
+    h('div',{class:'grid'},GAME_LIST.map(([f,n,d])=>h('a',{class:'tcard ready',href:`games/${g.dir}/${f}.html`},h('b',null,`${n} (${g.year})`),h('span',{class:'muted'},d))))));
 }
 
 /* ================= other useful resources ================= */
