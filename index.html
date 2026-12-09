@@ -937,14 +937,14 @@ const GAMES=[
  {year:'Year 12',note:'Memory, Social Influence and Approaches. Pick one topic or mix all three.',dir:'year12'},
  {year:'Year 13',note:'The whole course: all Year 12 topics plus Issues and Debates, Relationships, Schizophrenia and Addiction. Pick one topic or mix them.',dir:'year13'}];
 const GAME_LIST=[
- ['crossword','Crosswords','Fill the grid from clues on each topic. You can also print a puzzle.'],
- ['rare-recall','Rare Recall','Name a correct answer to each prompt. The rarer your answer, the more points you score.'],
- ['keyword-crack','Keyword Crack','Guess the key term from its clue in six tries. Coloured circles show which letters are right.'],
- ['common-threads','Common Threads','Sort sixteen terms into four groups that share something in common.']];
+ ['crossword','Crossword','Fill the grid from clues on each topic. You can also print a puzzle.'],
+ ['rare-recall','Rare Recall (Krillion)','Name a correct answer to each prompt. The rarer your answer, the more points you score.'],
+ ['keyword-crack','Keyword Crack (Wordle)','Guess the key term from its clue in six tries. Coloured circles show which letters are right.'],
+ ['common-threads','Common Threads (Connections)','Sort sixteen terms into four groups that share something in common.']];
 function gamesV(){
   add(main,h('h1',null,'Revision games'),h('p',null,'Each game opens on its own page. Use your browser\'s back button to come back to the hub. Games that keep scores save them in this browser only, not to your hub account.'));
   GAMES.forEach(g=>add(main,h('h2',null,g.year),h('p',{class:'muted'},g.note),
-    h('div',{class:'grid'},GAME_LIST.map(([f,n,d])=>h('a',{class:'tcard ready',href:`games/${g.dir}/${f}.html`},h('b',null,`${n} (${g.year})`),h('span',{class:'muted'},d))))));
+    h('div',{class:'grid'},GAME_LIST.map(([f,n,d])=>h('a',{class:'tcard ready',href:`games/${g.dir}/${f}.html`},h('b',null,n),h('span',{class:'muted'},d))))));
 }
 
 /* ================= other useful resources ================= */
