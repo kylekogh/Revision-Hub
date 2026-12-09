@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword Crack: AQA Psychology</title>
+<style>
+:root{--bg:#FFF8E7;--card:#FFF3CC;--border:#D4B44A;--accent:#E8C84A;--navy:#1B2A4A;--text:#1A1A1A;
+ --hit:#1B2A4A;--near:#E8C84A;--miss:#B9AE95;--empty:#FFF3CC}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+header{background:var(--navy);color:#FFF8E7;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:22px;letter-spacing:1px}
+header .tag{font-size:13px;opacity:.85}
+.subbar{height:6px;background:var(--accent)}
+.hbtn{background:transparent;border:2px solid #E8C84A;color:#FFF8E7;border-radius:8px;padding:4px 10px;font:bold 14px Arial;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:12px 12px 24px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:12px 14px;margin:10px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.seg{display:inline-flex;border:2px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{background:var(--card);border:0;padding:6px 12px;font:bold 14px Arial;color:var(--text);cursor:pointer}
+.seg button+button{border-left:2px solid var(--border)}
+.seg button.on{background:var(--navy);color:#FFF8E7}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:14px}
+.badge{display:inline-block;background:var(--navy);color:#FFF8E7;border-radius:6px;padding:0 8px;font-size:13px;font-weight:bold}
+.clue{font-size:17px;margin-top:6px}
+.clue b{color:var(--navy)}
+.cluebtn{background:var(--navy);color:#FFF8E7;border:0;border-radius:8px;padding:6px 14px;font:bold 15px Arial;cursor:pointer}
+#board{display:flex;flex-direction:column;align-items:center;gap:5px;margin:12px 0}
+.row{display:flex;gap:4px}
+.tile{width:var(--ts);height:var(--ts);border:2px solid var(--border);background:var(--empty);border-radius:6px;display:flex;align-items:center;justify-content:center;
+ font-weight:bold;font-size:calc(var(--ts) * .52);text-transform:uppercase;color:var(--text);transition:transform .15s}
+.tile.filled{border-color:var(--navy)}
+.tile.hit{background:var(--hit);border-color:var(--hit);color:#FFF8E7;border-radius:50%}
+.tile.near{background:var(--near);border-color:#B8961E;color:var(--text)}
+.tile.miss{background:var(--miss);border-color:var(--miss);color:#3A3326}
+.tile.given{outline:3px dashed var(--navy);outline-offset:-6px}
+.row.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#msg{min-height:28px;text-align:center;font-weight:bold;color:var(--navy)}
+#kbd{display:flex;flex-direction:column;gap:6px;align-items:center;margin-top:6px;user-select:none}
+.krow{display:flex;gap:5px;width:100%;justify-content:center}
+.key{flex:1;max-width:46px;height:50px;border:2px solid var(--border);background:var(--card);border-radius:8px;font:bold 17px Arial;color:var(--text);cursor:pointer;padding:0}
+.key.wide{max-width:80px;flex:1.6;font-size:13px}
+.key.hit{background:var(--hit);color:#FFF8E7;border-color:var(--hit)}
+.key.near{background:var(--near);border-color:#B8961E}
+.key.miss{background:var(--miss);border-color:var(--miss);color:#3A3326}
+.result h2{margin:0 0 4px;color:var(--navy);font-size:22px}
+.answer{font-size:26px;font-weight:bold;letter-spacing:2px;color:var(--navy)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--navy);color:#FFF8E7;border:0;border-radius:8px;padding:8px 16px;font:bold 15px Arial;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--text);border:2px solid var(--border)}
+.score{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.score b{font-size:18px;color:var(--navy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}
+.legend .tile{--ts:30px;display:inline-flex;vertical-align:middle;margin-right:4px}
+#help{position:fixed;inset:0;background:rgba(27,42,74,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}
+#help .card{max-width:560px;max-height:90vh;overflow:auto;margin:0}
+#help h2{margin:0;color:var(--navy)}
+.hidden{display:none!important}
+.small{font-size:13px}
+label.tog{font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>KEYWORD CRACK</h1><div class="tag">AQA A-Level Psychology · crack the key term in six tries</div></div>
+  <button class="hbtn" id="helpBtn" aria-label="How to play">How to play</button>
+</header>
+<div class="subbar"></div>
+<main>
+  <div class="controls">
+    <div class="seg" id="topicSeg" role="group" aria-label="Topic">
+      <button data-v="si" class="on">Social Influence</button><button data-v="mem">Memory</button><button data-v="app">Approaches</button><button data-v="mix">Mixed</button>
+    </div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button data-v="daily" class="on">Daily word</button><button data-v="practice">Practice</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="hard"> Hard mode (clue after 2 guesses)</label>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span><span class="badge" id="lessonBadge"></span></span><span id="lenInfo"></span></div>
+    <div class="clue" id="clueBox"></div>
+  </div>
+
+  <div id="board" aria-live="polite"></div>
+  <div id="msg"></div>
+
+  <div class="card result hidden" id="result"></div>
+
+  <div id="kbd"></div>
+
+  <div class="card score" id="scoreBox"></div>
+</main>
+
+<div id="help" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2>How to play</h2>
+    <p>Read the clue and work out the key term. You have <b>six tries</b>. The number of tiles tells you how many letters it has. Type with your keyboard or tap the letters, then press <b>Enter</b>.</p>
+    <p>After each guess the tiles change:</p>
+    <div class="legend">
+      <span><span class="tile hit">A</span> right letter, right place (navy circle)</span>
+      <span><span class="tile near">B</span> in the word, wrong place (gold)</span>
+      <span><span class="tile miss">C</span> not in the word (grey)</span>
+    </div>
+    <p><b>Reveal a letter</b> fills in one correct letter for you, but costs a point. Each word scores 6 points if cracked on the first guess, down to 1 on the sixth.</p>
+    <p><b>Daily word</b> is the same for everyone on the same day, one per topic. <b>Practice</b> gives you as many words as you like. <b>Hard mode</b> hides the clue until you have made two guesses.</p>
+    <p class="small">Terms and clues come from the class Revision Hub notes for Social Influence, Memory and Approaches (AQA 7182, Year 12). Spellings follow the notes (British spelling, e.g. internalisation).</p>
+    <div class="btns"><button class="btn" id="helpClose">Let's play</button></div>
+  </div>
+</div>
+
+<script>
+// Each entry: [ANSWER, lesson, clue]. Clues are taken from the Revision Hub notes; "___" stands for the answer.
+const WORDS = {
+si: [
+ ["COMPLIANCE","Conformity: types and explanations","Type of conformity: going along with others in public while privately not changing your opinions. It stops as soon as group pressure stops."],
+ ["INTERNALISATION","Conformity: types and explanations","Type of conformity: genuinely accepting the group norms, giving a private as well as a public change that persists even when the group is absent."],
+ ["CONFORMITY","Conformity: types and explanations","'A change in a person's behaviour or opinions as a result of real or imagined pressure from a person or group of people.' (Aronson 2011)"],
+ ["NORMATIVE","Conformity: types and explanations","___ social influence: agreeing with the majority to gain social approval and be liked. An emotional rather than a cognitive process."],
+ ["INFORMATIONAL","Conformity: types and explanations","___ social influence: agreeing with the majority because you believe it is correct. Most likely in new or ambiguous situations."],
+ ["UNANIMITY","Conformity: variables affecting conformity","The extent to which all the members of a group agree. In Asch's studies this produced the greatest degree of conformity."],
+ ["ASCH","Conformity: variables affecting conformity","Researcher whose line-judging studies (1951, 1955) investigated group size, unanimity and task difficulty."],
+ ["DIFFICULTY","Conformity: variables affecting conformity","Task ___: making the standard and comparison lines more similar in length increased conformity."],
+ ["OBEDIENCE","Obedience: Milgram's research","Following a direct order from an authority figure who has the power to punish when it is not forthcoming."],
+ ["MILGRAM","Obedience: Milgram's research","Researcher (1963) whose baseline study found 65% of participants continued all the way to 450V."],
+ ["CONFEDERATE","Obedience: Milgram's research","A research accomplice posing as a genuine participant. In Milgram's study, 'Mr Wallace' the Learner."],
+ ["PRODS","Obedience: Milgram's research","The four scripted prompts the Experimenter used to encourage continued obedience, such as 'Please continue'."],
+ ["TEACHER","Obedience: Milgram's research","The role always given to the genuine participant in Milgram's study: the person who administered the shocks."],
+ ["PROXIMITY","Obedience: situational variables","Physical closeness of Teacher to Learner. The greater the ___, the lower the obedience."],
+ ["LOCATION","Obedience: situational variables","Situational variable: obedience was 65% at Yale but fell to 47.5% in a run-down office."],
+ ["UNIFORM","Obedience: situational variables","A visible symbol of authority: grey lab coat 65%, ordinary clothes 20%."],
+ ["AGENTIC","Obedience: situational explanations","___ state: feeling you are acting on behalf of an authority figure, so moral responsibility shifts to them."],
+ ["AUTONOMOUS","Obedience: situational explanations","___ state: acting according to your own principles, with a sense of personal responsibility for your actions."],
+ ["LEGITIMACY","Obedience: situational explanations","___ of authority: obedience is more likely when authority is perceived as rightful and granted by society."],
+ ["HIERARCHICAL","Obedience: situational explanations","___ society: organised by levels of power, where people in higher positions are granted authority to give orders."],
+ ["BINDING","Obedience: situational explanations","___ factors: aspects of the situation that keep a person in the agentic state, e.g. gradual escalation."],
+ ["ADORNO","The Authoritarian Personality","Researcher who, with colleagues (1950), proposed the Authoritarian Personality as a dispositional explanation of obedience."],
+ ["DISPOSITIONAL","The Authoritarian Personality","Type of explanation that attributes behaviour to internal characteristics of the individual, such as personality."],
+ ["SCAPEGOATING","The Authoritarian Personality","Displacing hostility onto a less powerful group: a key mechanism in the formation of prejudice according to Adorno."],
+ ["CONVENTIONALISM","The Authoritarian Personality","One dimension of the AP: rigid adherence to traditional social values and norms."],
+ ["ACQUIESCENCE","The Authoritarian Personality","___ bias: the tendency to agree with questionnaire items regardless of their content. A flaw in the F-scale."],
+ ["DISSENTER","Resistance to social influence","A person who breaks from the majority. In Asch's study one dropped conformity to about 5.5%."],
+ ["SUPPORT","Resistance to social influence","Social ___: the presence of others who are not conforming or obeying, which makes it easier to resist."],
+ ["INTERNAL","Resistance to social influence","___ locus of control: believing you control what happens to you. Linked with greater resistance to social influence."],
+ ["ROTTER","Resistance to social influence","Researcher (1966) who described locus of control as a continuum from internal to external."],
+ ["MINORITY","Minority influence","___ influence: a smaller group persuades the majority to change their beliefs or behaviour."],
+ ["CONSISTENCY","Minority influence","Maintaining the same position over time (diachronic) and across members of the minority (synchronic)."],
+ ["COMMITMENT","Minority influence","Demonstrating dedication to the cause, even at personal cost. Signals genuine belief through the augmentation principle."],
+ ["FLEXIBILITY","Minority influence","Willingness to accept valid counter-arguments, so the minority does not appear rigid or dogmatic."],
+ ["SYNCHRONIC","Minority influence","___ consistency: consistency within the minority group, where all members hold the same view."],
+ ["DIACHRONIC","Minority influence","___ consistency: consistency over time, where the minority has held its position for a sustained period."],
+ ["AUGMENTATION","Minority influence","___ principle: making personal sacrifices to support a position makes the minority more persuasive."],
+ ["SNOWBALL","Minority influence","___ effect: more and more people convert to the minority view until it becomes the majority position."],
+ ["MOSCOVICI","Minority influence","Researcher (1969) who first studied minority influence systematically, using blue-green slides."]
+],
+app: [
+ ["PAVLOV","The behaviourist approach","Researcher (1927) who first demonstrated classical conditioning, with dogs, a bell and food."],
+ ["SKINNER","The behaviourist approach","Researcher (1938) who developed operant conditioning, studying rats and pigeons in a specially designed box."],
+ ["WATSON","The behaviourist approach","Researcher who first described the behaviourist approach (1913) and rejected introspection."],
+ ["SLATE","The behaviourist approach","Blank ___ (tabula rasa): the behaviourist idea that we are born with no innate tendencies, so all behaviour is learned."],
+ ["SALIVATION","The behaviourist approach","In Pavlov's research, the unconditioned response to food, which the bell later produced on its own."],
+ ["EXTINCTION","The behaviourist approach","When the conditioned response disappears because the CS is repeatedly presented without the UCS."],
+ ["GENERALISATION","The behaviourist approach","In classical conditioning: responding to stimuli that are similar to the conditioned stimulus."],
+ ["DISCRIMINATION","The behaviourist approach","In classical conditioning: responding only to the specific CS and not to similar stimuli."],
+ ["REINFORCEMENT","The behaviourist approach","Positive or negative ___: a consequence that increases the likelihood a behaviour will be repeated."],
+ ["PUNISHMENT","The behaviourist approach","An unpleasant consequence following a behaviour, which decreases the likelihood it will be repeated."],
+ ["BANDURA","Social learning theory","Researcher (1977) who proposed social learning theory as a development of the behaviourist approach."],
+ ["IMITATION","Social learning theory","Copying the behaviour of a model who has been observed."],
+ ["IDENTIFICATION","Social learning theory","In SLT: associating yourself with a role model (similar, attractive or high status), which makes imitation more likely."],
+ ["VICARIOUS","Social learning theory","___ reinforcement: learning from observing the consequences of other people's behaviour rather than experiencing them directly."],
+ ["MEDIATIONAL","Social learning theory","___ processes: the four cognitive factors between observing and imitating a behaviour."],
+ ["ATTENTION","Social learning theory","Mediational process: the extent to which we notice and focus on a model's behaviour."],
+ ["RETENTION","Social learning theory","Mediational process: how well the observed behaviour is remembered."],
+ ["MOTIVATION","Social learning theory","Mediational process: the will to perform the behaviour, based on the expectation of reward or punishment."],
+ ["BOBO","Social learning theory","The doll that children saw an adult hit and shout 'Pow!' at in Bandura et al. (1961)."],
+ ["RECIPROCAL","Social learning theory","___ determinism: Bandura's idea that behaviour, personal factors and the environment all influence each other."],
+ ["SCHEMA","The cognitive approach","A mental framework of beliefs and expectations, developed through experience, that influences how we process new information."],
+ ["INFERENCE","The cognitive approach","A conclusion about mental processes drawn indirectly from observable behaviour."],
+ ["THEORETICAL","The cognitive approach","___ model: a simplified representation of a cognitive process, using boxes and arrows to show information flow."],
+ ["COMPUTER","The cognitive approach","This provided a metaphor for the mind: input, processing, output."],
+ ["NEUROSCIENCE","The cognitive approach","Cognitive ___: the scientific study of the neural basis of mental processes, e.g. using fMRI and EEG."],
+ ["MACHINE","The cognitive approach","___ reductionism: the criticism that comparing the mind to a computer ignores emotion and motivation."],
+ ["GENOTYPE","The biological approach","The genetic makeup of an individual: the set of genes inherited from parents."],
+ ["PHENOTYPE","The biological approach","The observable characteristics of an individual, determined by both genes and the environment."],
+ ["EVOLUTION","The biological approach","The process by which traits that enhance survival and reproduction become more common in successive generations."],
+ ["DARWIN","The biological approach","Proposed (1859) that traits which enhance survival and reproduction are naturally selected."],
+ ["NEUROCHEMISTRY","The biological approach","The role of chemicals (neurotransmitters) in the nervous system in influencing behaviour and mental states."],
+ ["SEROTONIN","The biological approach","Neurotransmitter: low levels have been linked to depression."],
+ ["DOPAMINE","The biological approach","Neurotransmitter: excess levels have been linked to schizophrenia."],
+ ["TWIN","The biological approach","___ studies compare MZ and DZ pairs to test the genetic contribution to a trait."],
+ ["FREUD","The psychodynamic approach","Suggested the conscious mind is merely the 'tip of the iceberg'."],
+ ["UNCONSCIOUS","The psychodynamic approach","The part of the mind outside conscious awareness: contains repressed memories, drives and instincts."],
+ ["SUPEREGO","The psychodynamic approach","The moral part of personality, formed through identification with the same-sex parent in the phallic stage."],
+ ["REPRESSION","The psychodynamic approach","Defence mechanism: forcing a distressing memory out of the conscious mind."],
+ ["DENIAL","The psychodynamic approach","Defence mechanism: refusing to acknowledge some aspect of reality."],
+ ["DISPLACEMENT","The psychodynamic approach","Defence mechanism: transferring feelings from the true source of distress onto a substitute target."],
+ ["FIXATION","The psychodynamic approach","Getting 'stuck' at a psychosexual stage, causing psychological problems in adult life (e.g. smoking after the oral stage)."],
+ ["PHALLIC","The psychodynamic approach","Psychosexual stage (3 to 6 years) of the Oedipus/Electra conflict, when the Superego forms."],
+ ["LATENCY","The psychodynamic approach","Psychosexual stage (6 to puberty) in which sexual urges are repressed and social skills develop."],
+ ["OEDIPUS","The psychodynamic approach","___ complex: a boy's unconscious desire for his mother, seeing his father as a rival."],
+ ["MASLOW","The humanistic approach","Researcher (1943) who proposed that humans are motivated by a hierarchy of needs."],
+ ["ROGERS","The humanistic approach","Researcher who developed client-centred therapy, providing unconditional positive regard."],
+ ["ACTUALISATION","The humanistic approach","Self-___: the top of Maslow's hierarchy, the innate drive to fulfil your full potential."],
+ ["PHYSIOLOGICAL","The humanistic approach","The bottom level of Maslow's hierarchy: food, water, sleep."],
+ ["CONGRUENCE","The humanistic approach","The degree of match between the self-concept and the ideal self. Greater ___ means better psychological health."],
+ ["WORTH","The humanistic approach","Conditions of ___: conditions placed on love by others, which children internalise to gain approval."],
+ ["UNCONDITIONAL","The humanistic approach","___ positive regard: acceptance and support of a person regardless of what they say or do."],
+ ["INTERACTIONIST","Comparison of approaches","The position most modern psychologists adopt: behaviour results from nature and nurture working together."],
+ ["ECLECTIC","Comparison of approaches","___ approach: using the most appropriate concepts and methods from several approaches, not just one."],
+ ["REDUCTIONISM","Comparison of approaches","The belief that complex behaviour can be explained by breaking it down into simpler component parts."],
+ ["HOLISM","Comparison of approaches","The view that behaviour can only be fully understood by considering the whole person in context."],
+ ["DETERMINISM","Comparison of approaches","The view that all behaviour is caused by internal or external factors over which we have no control."],
+ ["PSYCHIC","Comparison of approaches","___ determinism: the psychodynamic view that behaviour is determined by unconscious drives and childhood experiences."]
+],
+mem: [
+ ["CHUNKING","The multi-store model","Grouping items into meaningful units to extend STM capacity (Miller, 1956)."],
+ ["CODING","The multi-store model","The format in which information is stored: acoustic in STM, semantic in LTM."],
+ ["CAPACITY","The multi-store model","The amount of information held in a memory store at any one time."],
+ ["DURATION","The multi-store model","The length of time information is held before decay or displacement."],
+ ["ACOUSTIC","The multi-store model","The main type of coding in STM: Baddeley (1966) found STM recall was worst for words that sounded similar."],
+ ["SEMANTIC","The multi-store model","The main type of coding in LTM: Baddeley (1966) found LTM recall was worst for words with similar meanings."],
+ ["REHEARSAL","The multi-store model","Maintenance ___: repeating information in STM to prevent decay and transfer it to LTM."],
+ ["SENSORY","The multi-store model","___ register: the initial store, holding information briefly in raw, modality-specific form."],
+ ["HIPPOCAMPUS","The multi-store model","Removed from HM by surgery: his STM stayed intact but he could not form new LTMs."],
+ ["PROCEDURAL","The multi-store model","Type of LTM distinguished by Tulving (1985), alongside episodic and semantic. Often retained in amnesia."],
+ ["EXECUTIVE","The working memory model","Central ___: the supervisory component that allocates attention but does not store information."],
+ ["PHONOLOGICAL","The working memory model","___ loop: the acoustic component, made up of a store ('inner ear') and the articulatory process."],
+ ["SKETCHPAD","The working memory model","Visuo-spatial ___: stores visual and/or spatial information (the 'inner eye')."],
+ ["EPISODIC","The working memory model","___ buffer: added by Baddeley (2000). Integrates information and links working memory to LTM."],
+ ["ARTICULATORY","The working memory model","___ process: the 'inner voice', a maintenance rehearsal loop holding about 2 seconds' worth."],
+ ["SLAVE","The working memory model","___ systems: the phonological loop and visuo-spatial sketchpad, directed by the central executive."],
+ ["PROACTIVE","Interference theory","___ interference: old memories disrupt recall of newer ones (forward-acting)."],
+ ["RETROACTIVE","Interference theory","___ interference: new memories disrupt recall of older ones (backward-acting)."],
+ ["SYNONYMS","Interference theory","In McGeoch & McDonald (1931), a second list of these produced the most interference (1.25 words recalled)."],
+ ["RUGBY","Interference theory","Baddeley & Hitch (1977) studied these players: forgetting matched the number of matches played, not time."],
+ ["SIMILARITY","Interference theory","___ effect: interference is greatest when memories are most alike in content."],
+ ["RETRIEVAL","Retrieval failure","___ failure: information is available in LTM but cannot be accessed because the right cue is absent."],
+ ["ENCODING","Retrieval failure","___ specificity principle (Tulving, 1983): a cue only aids recall if it was present when the memory was first laid down."],
+ ["CONTEXT","Retrieval failure","___-dependent forgetting: poorer recall when the physical environment at retrieval differs from the one at encoding."],
+ ["STATE","Retrieval failure","___-dependent forgetting: poorer recall when how you feel inside (e.g. drowsy vs alert) at retrieval differs from encoding."],
+ ["DIVERS","Retrieval failure","Godden & Baddeley (1975) tested deep-sea ___ learning and recalling word lists on land and underwater."],
+ ["ANTIHISTAMINE","Retrieval failure","Drug Carter & Cassaday (1998) gave participants to cause mild drowsiness."],
+ ["RECOGNITION","Retrieval failure","Type of test that showed NO context effect in Godden & Baddeley (1980), a limitation of retrieval failure."],
+ ["LEADING","EWT: leading questions and post-event discussion","___ question: one that suggests a particular answer through its phrasing, potentially distorting memory."],
+ ["SMASHED","EWT: leading questions and post-event discussion","Verb that produced the highest speed estimate (40.8 mph) and 32% false broken-glass recall in Loftus & Palmer (1974)."],
+ ["SUBSTITUTION","EWT: leading questions and post-event discussion","Loftus's proposal that post-event information replaces the original memory trace."],
+ ["LOFTUS","EWT: leading questions and post-event discussion","Researcher who, with Palmer (1974), showed the verb in a question altered speed estimates."],
+ ["GABBERT","EWT: leading questions and post-event discussion","Researcher (2003): 71% of the discussion group recalled information they could not have seen; 0% in the control group."],
+ ["WEAPON","EWT: anxiety","___ focus effect: attention drawn to a threatening object such as a knife reduces recall of peripheral details, including the face."],
+ ["TUNNEL","EWT: anxiety","___ theory: anxiety narrows attention to the central threatening stimulus."],
+ ["ANXIETY","EWT: anxiety","A state of emotional and physical arousal. Its effect on EWT accuracy is contradictory."],
+ ["CELERY","EWT: anxiety","Unusual but non-threatening object Mitchell et al. (1998) used in place of a weapon."],
+ ["COGNITIVE","The cognitive interview","___ interview: Fisher & Geiselman's (1992) police interview method based on memory research."],
+ ["PERSPECTIVE","The cognitive interview","Change ___: CI technique of recalling events from the viewpoint of another person present."],
+ ["RAPPORT","The cognitive interview","Building ___ with the witness was one addition in the Enhanced Cognitive Interview (Fisher et al., 1987)."],
+ ["REINSTATE","The cognitive interview","___ the context: CI technique of mentally returning to the scene (weather, smells, emotions)."]
+]};
+const TOPIC_NAME = {si:"Social Influence", mem:"Memory", app:"Approaches", mix:"Mixed"};
+const MAXG = 6;
+
+// ---------- storage (safe when opened from a file) ----------
+const store = {
+  get(k,d){try{const v=localStorage.getItem("kc_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("kc_"+k,JSON.stringify(v))}catch(e){}}
+};
+
+// ---------- state ----------
+let topic="si", mode="daily", hard=store.get("hard",false);
+let target=null, guesses=[], cur="", revealed=new Set(), over=false, keyState={};
+let practiceBag={};
+let stats=store.get("stats",{played:0,won:0,points:0,streak:0,best:0});
+
+function pool(t){ if(t==="mix") return ["si","mem","app"].flatMap(k=>WORDS[k].map(w=>w.concat(k))); return WORDS[t].map(w=>w.concat(t)); }
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0;}
+function pickDaily(){const p=pool(topic);return p[hash(todayKey()+"|"+topic)%p.length];}
+function pickPractice(){
+  const p=pool(topic);
+  if(!practiceBag[topic]||!practiceBag[topic].length){practiceBag[topic]=p.map((_,i)=>i).sort(()=>Math.random()-.5);}
+  return p[practiceBag[topic].pop()];
+}
+
+// ---------- scoring ----------
+function score(guess, ans){
+  const res=Array(ans.length).fill("miss"), counts={};
+  for(let i=0;i<ans.length;i++){ if(guess[i]===ans[i]) res[i]="hit"; else counts[ans[i]]=(counts[ans[i]]||0)+1; }
+  for(let i=0;i<ans.length;i++){ if(res[i]!=="hit" && counts[guess[i]]>0){res[i]="near";counts[guess[i]]--;} }
+  return res;
+}
+const RANK={miss:1,near:2,hit:3};
+
+// ---------- rendering ----------
+const $=id=>document.getElementById(id);
+function tileSize(){const n=target[0].length, avail=Math.min(window.innerWidth,760)-28; return Math.max(18,Math.min(54,Math.floor((avail-(n-1)*4)/n)));}
+function renderBoard(){
+  const b=$("board"); b.style.setProperty("--ts",tileSize()+"px"); b.innerHTML="";
+  const ans=target[0];
+  for(let r=0;r<MAXG;r++){
+    const row=document.createElement("div"); row.className="row"; row.id="row"+r;
+    let txt="", res=null;
+    if(r<guesses.length){txt=guesses[r];res=score(txt,ans);}
+    else if(r===guesses.length && !over){txt=cur;}
+    for(let i=0;i<ans.length;i++){
+      const t=document.createElement("div"); t.className="tile";
+      let ch=txt[i]||"";
+      if(!res && r===guesses.length && !over && !ch && revealed.has(i)){ch=ans[i];t.classList.add("given");t.style.opacity=".55";}
+      t.textContent=ch;
+      if(res) t.classList.add(res[i]); else if(txt[i]) t.classList.add("filled");
+      row.appendChild(t);
+    }
+    b.appendChild(row);
+  }
+}
+function renderClue(){
+  const [ans,lesson,clue,top]=target;
+  $("lessonBadge").textContent=(topic==="mix"?TOPIC_NAME[top]+" · ":"")+lesson;
+  $("lenInfo").textContent=ans.length+" letters · "+(mode==="daily"?"Daily word "+todayKey():"Practice");
+  const showClue = !hard || guesses.length>=2 || over;
+  const cbx=$("clueBox");
+  if(showClue){ cbx.innerHTML="<b>Clue:</b> "+esc(clue.replace(/___/g,"_".repeat(3))); }
+  else { cbx.innerHTML="<b>Clue:</b> <i>hidden until you have made 2 guesses (hard mode).</i>"; }
+  if(!over){
+    const canReveal = revealed.size < Math.max(0,Math.floor(ans.length/3));
+    const btn=document.createElement("div"); btn.className="btns";
+    btn.innerHTML='<button class="cluebtn" id="revealBtn"'+(canReveal?'':' disabled style="opacity:.5;cursor:default"')+'>Reveal a letter (−1 point)</button>';
+    cbx.appendChild(btn);
+    if(canReveal) $("revealBtn").onclick=revealLetter;
+  }
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const ROWS=["QWERTYUIOP","ASDFGHJKL","+ZXCVBNM-"];
+function renderKbd(){
+  const k=$("kbd"); k.innerHTML="";
+  for(const r of ROWS){
+    const row=document.createElement("div"); row.className="krow";
+    for(const c of r){
+      const b=document.createElement("button"); b.className="key";
+      if(c==="+"){b.textContent="ENTER";b.classList.add("wide");b.onclick=()=>press("ENTER");}
+      else if(c==="-"){b.textContent="⌫ DEL";b.classList.add("wide");b.setAttribute("aria-label","Delete");b.onclick=()=>press("BACK");}
+      else{b.textContent=c;if(keyState[c])b.classList.add(keyState[c]);b.onclick=()=>press(c);}
+      row.appendChild(b);
+    }
+    k.appendChild(row);
+  }
+}
+function renderScore(){
+  $("scoreBox").innerHTML=`<span>Played <b>${stats.played}</b></span><span>Cracked <b>${stats.won}</b></span><span>Points <b>${stats.points}</b></span><span>Streak <b>${stats.streak}</b></span><span>Best streak <b>${stats.best}</b></span>`;
+}
+function renderAll(){renderClue();renderBoard();renderKbd();renderScore();}
+function flash(m,ms){$("msg").textContent=m; clearTimeout(flash.t); if(ms) flash.t=setTimeout(()=>{$("msg").textContent=""},ms);}
+
+// ---------- game flow ----------
+function newGame(){
+  over=false; guesses=[]; cur=""; revealed=new Set(); keyState={}; $("result").classList.add("hidden"); flash("");
+  target = mode==="daily" ? pickDaily() : pickPractice();
+  if(mode==="daily"){
+    const saved=store.get("daily_"+todayKey()+"_"+topic,null);
+    if(saved && saved.ans===target[0]){guesses=saved.guesses;revealed=new Set(saved.revealed||[]);
+      for(const g of guesses) updateKeys(g); if(saved.over){over=true;renderAll();showResult(saved.won,true);return;}}
+  }
+  renderAll();
+}
+function saveDaily(won){ if(mode!=="daily")return; store.set("daily_"+todayKey()+"_"+topic,{ans:target[0],guesses,revealed:[...revealed],over,won}); }
+function updateKeys(g){const res=score(g,target[0]);for(let i=0;i<g.length;i++){const c=g[i];if(!keyState[c]||RANK[res[i]]>RANK[keyState[c]])keyState[c]=res[i];}}
+function revealLetter(){
+  if(over)return; const ans=target[0];
+  const known=new Set(); for(const g of guesses) for(let i=0;i<ans.length;i++) if(g[i]===ans[i]) known.add(i);
+  const opts=[...Array(ans.length).keys()].filter(i=>!known.has(i)&&!revealed.has(i));
+  if(!opts.length){flash("You already have every letter placed!",2000);return;}
+  const i=opts[Math.floor(Math.random()*opts.length)]; revealed.add(i);
+  flash(`Letter ${i+1} is ${ans[i]}`,2500); saveDaily(false); renderAll();
+}
+function press(k){
+  if(over)return; const ans=target[0];
+  if(k==="ENTER"){
+    if(cur.length<ans.length){shake();flash(`Fill all ${ans.length} letters first`,1600);return;}
+    guesses.push(cur); updateKeys(cur);
+    const won = cur===ans; cur="";
+    if(won||guesses.length>=MAXG){over=true;finish(won);}
+    else { saveDaily(false); renderAll(); if(hard&&guesses.length===2) flash("Clue unlocked!",1800); }
+    return;
+  }
+  if(k==="BACK"){cur=cur.slice(0,-1);renderBoard();return;}
+  if(/^[A-Z]$/.test(k) && cur.length<ans.length){cur+=k;renderBoard();}
+}
+function shake(){const r=$("row"+guesses.length); if(r){r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake");}}
+function finish(won){
+  const pts = won ? Math.max(1, MAXG+1-guesses.length - revealed.size) : 0;
+  stats.played++; if(won){stats.won++;stats.points+=pts;stats.streak++;stats.best=Math.max(stats.best,stats.streak);} else stats.streak=0;
+  store.set("stats",stats); saveDaily(won); renderAll(); showResult(won,false,pts);
+}
+function showResult(won,fromSave,pts){
+  const [ans,lesson,clue]=target;
+  if(pts===undefined) pts = won ? Math.max(1, MAXG+1-guesses.length - revealed.size) : 0;
+  const head = won ? ["Cracked it!","Brilliant!","Great work!","Nice one!","Got there!","Phew, just in time!"][guesses.length-1] : "Not this time";
+  const r=$("result"); r.classList.remove("hidden");
+  r.innerHTML=`<h2>${head}</h2>
+   <div class="answer">${ans}</div>
+   <div class="small">${esc(lesson)}${won?` · ${guesses.length}/${MAXG} guesses · ${pts} point${pts===1?"":"s"}`:""}${revealed.size?` · ${revealed.size} letter${revealed.size>1?"s":""} revealed`:""}</div>
+   <p style="margin:6px 0 0">${esc(clue.replace(/___/g,ans.charAt(0)+ans.slice(1).toLowerCase()))}</p>
+   <div class="btns">${mode==="practice"?'<button class="btn" id="nextBtn">Next word</button>':'<button class="btn" id="practiceBtn">Keep going in Practice</button>'}<button class="btn alt" id="copyBtn">Copy my result</button></div>`;
+  if($("nextBtn")) $("nextBtn").onclick=newGame;
+  if($("practiceBtn")) $("practiceBtn").onclick=()=>{setSeg("modeSeg","practice");mode="practice";newGame();};
+  $("copyBtn").onclick=copyResult;
+  if(!fromSave) flash("");
+  else flash("You've done today's "+TOPIC_NAME[topic]+" word. Come back tomorrow, or try Practice.");
+}
+function copyResult(){
+  const ans=target[0], won=guesses[guesses.length-1]===ans;
+  const em={hit:"🔵",near:"🟨",miss:"⬜"};
+  const lines=guesses.map(g=>score(g,ans).map(x=>em[x]).join(""));
+  const txt=`Keyword Crack · ${TOPIC_NAME[topic]} · ${mode==="daily"?todayKey():"Practice"}\n${won?guesses.length:"X"}/${MAXG}${revealed.size?" (+"+revealed.size+" reveal)":""}\n`+lines.join("\n");
+  const ok=()=>flash("Result copied. Paste it anywhere!",2000);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,()=>fallbackCopy(txt,ok));} else fallbackCopy(txt,ok);
+}
+function fallbackCopy(t,ok){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok();}catch(e){flash("Couldn't copy on this browser.",2000);}a.remove();}
+
+// ---------- controls ----------
+function setSeg(id,v){for(const b of $(id).querySelectorAll("button")) b.classList.toggle("on",b.dataset.v===v);}
+$("topicSeg").onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;topic=v;setSeg("topicSeg",v);newGame();e.target.blur();};
+$("modeSeg").onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;mode=v;setSeg("modeSeg",v);newGame();e.target.blur();};
+$("hard").checked=hard;
+$("hard").onchange=e=>{hard=e.target.checked;store.set("hard",hard);renderClue();e.target.blur();};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if($("help").style.display==="flex"){if(e.key==="Escape"||e.key==="Enter"){closeHelp();e.preventDefault();}return;}
+  if(e.key==="Enter"){press("ENTER");e.preventDefault();}
+  else if(e.key==="Backspace"){press("BACK");e.preventDefault();}
+  else if(/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+});
+function openHelp(){$("help").style.display="flex";}
+function closeHelp(){$("help").style.display="none";store.set("seenHelp",true);}
+$("helpBtn").onclick=openHelp; $("helpClose").onclick=closeHelp;
+$("help").onclick=e=>{if(e.target.id==="help")closeHelp();};
+window.addEventListener("resize",()=>{if(target)renderBoard();});
+
+newGame();
+if(!store.get("seenHelp",false)) openHelp();
+</script>
+</body>
+</html>
